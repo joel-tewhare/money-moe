@@ -1,9 +1,12 @@
+import { useState } from 'react'
 import { Outlet } from 'react-router'
 
 function App() {
+  const [name, setName] = useState('')
+
   return (
     <>
-      <Outlet />
+      <Outlet context={{ name, setName }} />
     </>
   )
 }
