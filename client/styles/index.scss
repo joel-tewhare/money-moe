@@ -4,3 +4,16 @@ html,
 body {
   font-family: 'Montserrat', sans-serif;
 }
+
+.placeholder-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  justify-content: center;
+}
+
+.moe {
+  width: 100px;
+  height: 100px
+}
