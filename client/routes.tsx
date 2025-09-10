@@ -7,15 +7,21 @@ import {
 import App from './components/App'
 import Home from './components/Home'
 import Type from './components/Type'
+import Stock from './components/Stock'
+import Pricing from './components/Pricing'
+import Finalise from './components/Finalise'
+import Pos from './components/Pos'
+import Summary from './components/Summary'
 
 const routes = createRoutesFromElements(
   <Route path="/" element={<App />}>
     <Route index element={<Home />} />
     <Route path="type" element={<Type />} />
-    <Route path="stock" />
-    <Route path="pricing" />
-    <Route path="finalise" />
-    <Route path="summary" />
+    <Route path="stock" element={<Stock />} />
+    <Route path="pricing" element={<Pricing />} />
+    <Route path="finalise" element={<Finalise />} />
+    <Route path="pos" element={<Pos />} />
+    <Route path="summary" element={<Summary />} />
   </Route>,
 )
 
