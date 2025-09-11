@@ -1,3 +1,5 @@
+import TypeOptions from './TypeOptions'
+
 function Type() {
   return (
     <>
@@ -5,6 +7,7 @@ function Type() {
         <h1>Hi[name]</h1>
         <h2>Let&apos;s set up your stall!</h2>
         <h3>What kind of products do you want to sell?</h3>
+        <TypeOptions />
       </div>
     </>
   )
