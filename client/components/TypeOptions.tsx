@@ -1,5 +1,5 @@
 //options data should be received via API, mapped to separate divs
-//create mock data file (id: number, image: string url path, type: string) that is stored locally
+//create local json file (id: number, image: string url path, type: string) for type data
 //on click, option state should update, navigate to /stock
 
 import { useNavigate, useOutletContext } from 'react-router'
