@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "type": "food-drink"
+  },
+  {
+    "id": 2,
+    "type": "clothes"
+  },
+  {
+    "id": 3,
+    "type": "tools-electronics"
+  }
+]
