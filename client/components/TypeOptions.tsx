@@ -1,3 +1,7 @@
+//create useState in App (parent) for option, setOption
+//use props to pass into function
+//on click, option state should update, navigate to /stock
+
 function TypeOptions() {
   return (
     <>
