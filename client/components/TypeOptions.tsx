@@ -41,6 +41,7 @@ function TypeOptions() {
             onClick={() => {
               setOption(option.id)
               navigate('/stock')
+              console.log(option.id)
             }}
             key={option.id}
           >
