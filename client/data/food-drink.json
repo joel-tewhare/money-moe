@@ -1,0 +1,39 @@
+[
+  {
+    "id": 1,
+    "budget": 100.00,
+    "stock": [
+      {
+        "id": "01",
+        "name": "Donut",
+        "price": 2.50
+      },
+      {
+        "id": "02",
+        "name": "Burger",
+        "price": 4.50
+      },
+      {
+        "id": "03",
+        "name": "Fries",
+        "price": 3.00,
+        "perKg": true
+      },
+      {
+        "id": "04",
+        "name": "Soup",
+        "price": 2.00
+      },
+      {
+        "id": "05",
+        "name": "Juice",
+        "price": 3.00
+      },
+      {
+        "id": "06",
+        "name": "Coffee",
+        "price": 3.50
+      }
+    ] 
+  }
+]
