@@ -16,8 +16,7 @@
       {
         "id": "03",
         "name": "Fries",
-        "price": 3.00,
-        "perKg": true
+        "price": 3.00
       },
       {
         "id": "04",
