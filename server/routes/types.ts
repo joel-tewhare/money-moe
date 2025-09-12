@@ -1,4 +1,5 @@
 import express from 'express'
+import { getAllTypes } from '../../store'
 
 const router = express.Router()
 
