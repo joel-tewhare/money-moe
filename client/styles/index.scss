@@ -18,10 +18,16 @@ body {
   height: 100px
 }
 
-.placeholder-box {
-  width: 100px;
-  height: 100px;
-  border: 3px solid black;
+.placeholder-button {
+  border: none;
+  background: none;
+  width: 180px;
+  height: 180px;
   padding: 1rem;
   margin: 1rem
+}
+
+.placeholder-icon {
+  width: 100px;
+  height: 100px;
 }

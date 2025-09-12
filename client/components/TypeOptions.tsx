@@ -1,8 +1,10 @@
 //options data should be received via API, mapped to separate divs
-//create local json file (id: number, image: string url path, type: string) for type data
 //on click, option state should update, navigate to /stock
 
+import { useQuery } from '@tanstack/react-query'
 import { useNavigate, useOutletContext } from 'react-router'
+import { getTypes } from '../apis/apiClient'
+import { Type } from '../../models/models'
 
 interface OptionContext {
   setOption: React.Dispatch<React.SetStateAction<number>>
@@ -12,21 +14,46 @@ function TypeOptions() {
   const { setOption } = useOutletContext<OptionContext>()
   const navigate = useNavigate()
 
-  //TO DO: React query to replace hardcoded OPTIONS with mapped options by id, based on data return from database
+  const { data, isPending, error } = useQuery({
+    queryKey: ['types'],
+    queryFn: () => getTypes(),
+  })
+  console.log(data)
+
+  if (isPending) {
+    return <p>Loading...</p>
+  }
+
+  if (error) {
+    return <p>{error.message}</p>
+  }
+
+  if (!data) {
+    return <p>Options Not Found</p>
+  }
 
   function handleClick() {
-    setOption(1)
+    setOption(0)
     navigate('/stock')
   }
 
   return (
     <>
       <div className="placeholder-container">
-        <button className="placeholder-box" onClick={handleClick} key={1}>
-          FOOD & DRINK
-        </button>
-        <button className="placeholder-box">CLOTHES</button>
-        <button className="placeholder-box">TOOLS & ELECTRONICS</button>
+        {data.map((option: Type) => (
+          <button
+            className="placeholder-button"
+            onClick={handleClick}
+            key={option.id}
+          >
+            <img
+              className="placeholder-icon"
+              src={`/images/${option.type}-imageholder.png`}
+              alt={option.type}
+            />
+            <p>{option.description}</p>
+          </button>
+        ))}
       </div>
     </>
   )
