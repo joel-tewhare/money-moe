@@ -32,18 +32,16 @@ function TypeOptions() {
     return <p>Options Not Found</p>
   }
 
-  function handleClick() {
-    setOption(0)
-    navigate('/stock')
-  }
-
   return (
     <>
       <div className="placeholder-container">
         {data.map((option: Type) => (
           <button
             className="placeholder-button"
-            onClick={handleClick}
+            onClick={() => {
+              setOption(option.id)
+              navigate('/stock')
+            }}
             key={option.id}
           >
             <img
