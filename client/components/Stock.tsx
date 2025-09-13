@@ -2,12 +2,16 @@ import { useOutletContext } from 'react-router'
 import { getStock } from '../apis/apiClient'
 import { useQuery } from '@tanstack/react-query'
 import StockProducts from './StockProducts'
+import { useState } from 'react'
 
 interface OptionContext {
   option: number
 }
 
 function Stock() {
+  const [quantities, setQuantity] = useState<{ [id: number]: number }>({})
+  // this useState type is Typescript's way of saying 'it's an object where keys(id) are numbers, values are numbers
+
   const { option } = useOutletContext<OptionContext>()
 
   const { data, isPending, error } = useQuery({
@@ -28,11 +32,14 @@ function Stock() {
     return <p>Stock not found</p>
   }
 
+  //Create function to calculate the totalSpent based on quantities state
+
   return (
     <>
       <div className="placeholder-container">
         <h2>{`You have a budget of $${data.budget}`}</h2>
         <StockProducts stock={data.stock} />
+        <h2>{`TOTAL SPENT:{totalSpent}`}</h2>
       </div>
     </>
   )
