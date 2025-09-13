@@ -33,13 +33,18 @@ function Stock() {
   }
 
   //Create function to calculate the totalSpent based on quantities state
+  //flow = reduce iterates over all products in stock array > sum keeps running total of values (starting from 0) > current quantity of each product.id (0 if no quantity) is multiplied by it's price
+
+  const totalSpent = data.stock.reduce((sum, product) => {
+    return sum + (quantities[Number(product.id)] || 0) * product.price
+  }, 0)
 
   return (
     <>
       <div className="placeholder-container">
         <h2>{`You have a budget of $${data.budget}`}</h2>
-        <StockProducts stock={data.stock} />
-        <h2>{`TOTAL SPENT:{totalSpent}`}</h2>
+        <StockProducts stock={data.stock} setQuantity={setQuantity} />
+        <h2>{`TOTAL SPENT: $${totalSpent}`}</h2>
       </div>
     </>
   )

@@ -1,10 +1,16 @@
 import { Stock } from '../../models/models'
+import StockQuantity from './StockQuantity'
 
 interface StockProductsProps {
   stock: Stock[]
+  setQuantity: React.Dispatch<
+    React.SetStateAction<{
+      [id: number]: number
+    }>
+  >
 }
 
-function StockProducts({ stock }: StockProductsProps) {
+function StockProducts({ stock, setQuantity }: StockProductsProps) {
   return (
     <>
       <div className="placeholder-container">
@@ -17,7 +23,7 @@ function StockProducts({ stock }: StockProductsProps) {
             />
             <p>{item.name}</p>
             <p>{`$${item.price}`}</p>
-            {/*ADD QUANTITY COMPONENT HERE*/}
+            <StockQuantity setQuantity={setQuantity} />
           </div>
         ))}
       </div>
