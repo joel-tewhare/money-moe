@@ -31,3 +31,13 @@ export async function getAllStock(): Promise<StockOption[]> {
     return []
   }
 }
+
+export async function getStockById(id: number): Promise<StockOption | null> {
+  const allStock = await getAllStock()
+  const selectedStock = allStock.find((option) => option.id === id)
+
+  return selectedStock ?? null
+}
+
+//new learning: ?? - a tidy way to say, give me what's on the left. If there isn't anything, give me null
+//returning null instead of an error means when the data is passed back to the route, it can catch an error if it receives a null object
