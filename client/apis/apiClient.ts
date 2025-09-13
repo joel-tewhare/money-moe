@@ -9,5 +9,5 @@ export async function getTypes() {
 
 export async function getStock(id: number) {
   const res = await request.get(`${rootURL}/stock/${id}`)
-  return res.body as StockOption[]
+  return res.body as StockOption
 }

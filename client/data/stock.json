@@ -1,38 +1,45 @@
 [
   {
     "id": 1,
-    "type": "Food & Drink",
+    "type": "food-drink",
+    "description": "Food & Drink",
     "budget": 100.00,
     "stock": [
       {
         "id": "01",
         "name": "Donut",
-        "price": 2.50
+        "price": 2.50,
+        "image": "donut"
       },
       {
         "id": "02",
         "name": "Burger",
-        "price": 4.50
+        "price": 4.50,
+        "image": "burger"
       },
       {
         "id": "03",
         "name": "Fries",
-        "price": 3.00
+        "price": 3.00,
+        "image": "fries"
       },
       {
         "id": "04",
         "name": "Soup",
-        "price": 2.00
+        "price": 2.00,
+        "image": "soup"
       },
       {
         "id": "05",
         "name": "Juice",
-        "price": 3.00
+        "price": 3.00,
+        "image": "juice"
       },
       {
         "id": "06",
         "name": "Coffee",
-        "price": 3.50
+        "price": 3.50,
+        "image": "coffee"
       }
     ] 
   }
