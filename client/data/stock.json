@@ -1,6 +1,7 @@
 [
   {
     "id": 1,
+    "type": "Food & Drink",
     "budget": 100.00,
     "stock": [
       {

@@ -1,10 +1,23 @@
+//pass options state as props to use in function
+//useQuery to fetch data via api>route>data request
+//use data to map products, fill in budget amount
+//each map to include quantity component that lets user choose quantity of the stock to buy, adds price to TOTAL SPENT
+//TOTAL SPENT needs to disable when budget limit reached
+
 import { useQuery } from '@tanstack/react-query'
 import { getStock } from '../apis/apiClient'
+import { useOutletContext } from 'react-router'
+
+interface OptionContext {
+  option: number
+}
 
 function StockPurchase() {
+  const { option } = useOutletContext<OptionContext>()
+
   const { data, isPending, error } = useQuery({
-    queryKey: ['stock'],
-    queryFn: () => getStock(),
+    queryKey: ['stock', option],
+    queryFn: () => getStock(option),
   })
   console.log(data)
 
