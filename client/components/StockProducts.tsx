@@ -1,9 +1,3 @@
-//pass options state as props to use in function
-//useQuery to fetch data via api>route>data request
-//use data to map products, fill in budget amount
-//each map to include quantity component that lets user choose quantity of the stock to buy, adds price to TOTAL SPENT
-//TOTAL SPENT needs to disable when budget limit reached
-
 import { Stock } from '../../models/models'
 
 interface StockProductsProps {
@@ -15,11 +9,16 @@ function StockProducts({ stock }: StockProductsProps) {
     <>
       <div className="placeholder-container">
         {stock.map((item: Stock) => (
-          <img
-            key={item.id}
-            src={`/images/${item.image}.png`}
-            alt={item.image}
-          />
+          <div key={item.id}>
+            <img
+              className="placeholder-icon"
+              src={`/images/${item.image}.png`}
+              alt={item.image}
+            />
+            <p>{item.name}</p>
+            <p>{`$${item.price}`}</p>
+            {/*ADD QUANTITY COMPONENT HERE*/}
+          </div>
         ))}
       </div>
     </>
@@ -27,3 +26,5 @@ function StockProducts({ stock }: StockProductsProps) {
 }
 
 export default StockProducts
+
+//new learning: for useQuery props passed from parent, we create a prop type and pass the prop as a parameter. After that we can use all parts of the data being shared by the parent
