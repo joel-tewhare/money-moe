@@ -20,9 +20,6 @@ function StockQuantity({
   const current = quantities[id] || 0
   //quantities state is an OBJECT by type. This variable gives a quantity NUMBER for each product, to use between the arrows in the return
 
-  const totalCheck = totalSpent + price
-  //variable created with props. It adds the current total budget spent plus the price of the current product. This can be used to precheck if this makes the new totalSpent <= the budget. ONLY if it does, then let the user increase the quantity + 1
-
   return (
     <div>
       <button
@@ -40,6 +37,7 @@ function StockQuantity({
       <div>{current}</div>
       <button
         onClick={() => {
+          const totalCheck = totalSpent + price * 1
           if (totalCheck <= 100) {
             setQuantity((prev) => ({
               ...prev,
@@ -57,3 +55,5 @@ function StockQuantity({
 export default StockQuantity
 
 //logic flow for buttons = user clicks arrow > onClick triggers to set state > updated state is a copy of all current product quantities with an increase/decrease to a particular product quantity.
+
+//new learning: totalCheck - variable created with props. It adds the current total budget spent plus 1 x the price of the current product. This can be used to precheck if this makes the new totalSpent <= the budget. ONLY if it does, then let the user increase the quantity + 1

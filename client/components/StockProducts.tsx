@@ -2,6 +2,7 @@ import { Stock } from '../../models/models'
 import StockQuantity from './StockQuantity'
 
 interface StockProductsProps {
+  totalSpent: number
   stock: Stock[]
   quantities: { [id: number]: number }
   setQuantity: React.Dispatch<
@@ -11,7 +12,12 @@ interface StockProductsProps {
   >
 }
 
-function StockProducts({ stock, quantities, setQuantity }: StockProductsProps) {
+function StockProducts({
+  totalSpent,
+  stock,
+  quantities,
+  setQuantity,
+}: StockProductsProps) {
   return (
     <>
       <div className="placeholder-container">
@@ -25,7 +31,9 @@ function StockProducts({ stock, quantities, setQuantity }: StockProductsProps) {
             <p>{item.name}</p>
             <p>{`$${item.price.toFixed(2)}`}</p>
             <StockQuantity
+              totalSpent={totalSpent}
               id={item.id}
+              price={item.price}
               quantities={quantities}
               setQuantity={setQuantity}
             />

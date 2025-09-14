@@ -37,12 +37,14 @@ function Stock() {
   const totalSpent = data.stock.reduce((sum, product) => {
     return sum + (quantities[Number(product.id)] || 0) * product.price
   }, 0)
+  console.log(totalSpent)
 
   return (
     <>
       <div className="placeholder-container">
         <h2>{`You have a budget of $${data.budget}`}</h2>
         <StockProducts
+          totalSpent={totalSpent}
           stock={data.stock}
           quantities={quantities}
           setQuantity={setQuantity}
