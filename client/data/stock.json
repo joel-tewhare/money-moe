@@ -6,37 +6,37 @@
     "budget": 100.00,
     "stock": [
       {
-        "id": "01",
+        "id": 1,
         "name": "Donut",
         "price": 2.50,
         "image": "donut"
       },
       {
-        "id": "02",
+        "id": 2,
         "name": "Burger",
         "price": 4.50,
         "image": "burger"
       },
       {
-        "id": "03",
+        "id": 3,
         "name": "Fries",
         "price": 3.00,
         "image": "fries"
       },
       {
-        "id": "04",
+        "id": 4,
         "name": "Soup",
         "price": 2.00,
         "image": "soup"
       },
       {
-        "id": "05",
+        "id": 5,
         "name": "Juice",
         "price": 3.00,
         "image": "juice"
       },
       {
-        "id": "06",
+        "id": 6,
         "name": "Coffee",
         "price": 3.50,
         "image": "coffee"
