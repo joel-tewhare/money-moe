@@ -23,7 +23,7 @@ function StockProducts({ stock, quantities, setQuantity }: StockProductsProps) {
               alt={item.image}
             />
             <p>{item.name}</p>
-            <p>{`$${item.price}`}</p>
+            <p>{`$${item.price.toFixed(2)}`}</p>
             <StockQuantity
               id={item.id}
               quantities={quantities}
@@ -39,3 +39,5 @@ function StockProducts({ stock, quantities, setQuantity }: StockProductsProps) {
 export default StockProducts
 
 //new learning: for useQuery props passed from parent, we create a prop type and pass the prop as a parameter. After that we can use all parts of the data being shared by the parent
+
+//new learning: toFixed(2) helps format numbers with set numbers after the decimal. This stops 2.50 from showing as 2.5 to the user

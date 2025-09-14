@@ -47,7 +47,7 @@ function Stock() {
           quantities={quantities}
           setQuantity={setQuantity}
         />
-        <h2>{`TOTAL SPENT: $${totalSpent}`}</h2>
+        <h2>{`TOTAL SPENT: $${totalSpent.toFixed(2)}`}</h2>
       </div>
     </>
   )
