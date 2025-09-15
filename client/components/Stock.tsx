@@ -3,6 +3,7 @@ import { getStock } from '../apis/apiClient'
 import { useQuery } from '@tanstack/react-query'
 import StockProducts from './StockProducts'
 import { useState } from 'react'
+import StockInfo from './StockInfo'
 
 interface OptionContext {
   option: number
@@ -42,6 +43,9 @@ function Stock() {
   return (
     <>
       <div className="placeholder-container">
+        <div>
+          <StockInfo stockName={data.description} />
+        </div>
         <h2>{`You have a budget of $${data.budget}`}</h2>
         <StockProducts
           totalSpent={totalSpent}
