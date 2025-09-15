@@ -34,7 +34,7 @@ function TypeOptions() {
 
   return (
     <>
-      <div className="placeholder-container">
+      <div className="placeholder-container-row">
         {data.map((option: Type) => (
           <button
             className="placeholder-button"
