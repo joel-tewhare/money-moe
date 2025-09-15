@@ -21,7 +21,7 @@ function StockQuantity({
   //quantities state is an OBJECT by type. This variable gives a quantity NUMBER for each product, to use between the arrows in the return
 
   return (
-    <div>
+    <div className="placeholder-button-row-2">
       <button
         onClick={() => {
           if (current > 0) {

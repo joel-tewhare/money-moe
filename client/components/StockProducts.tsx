@@ -20,7 +20,7 @@ function StockProducts({
 }: StockProductsProps) {
   return (
     <>
-      <div className="placeholder-container">
+      <div className="placeholder-section-row">
         {stock.map((item: Stock) => (
           <div key={item.id}>
             <img
@@ -29,14 +29,16 @@ function StockProducts({
               alt={item.image}
             />
             <p>{item.name}</p>
-            <p>{`$${item.price.toFixed(2)}`}</p>
-            <StockQuantity
-              totalSpent={totalSpent}
-              id={item.id}
-              price={item.price}
-              quantities={quantities}
-              setQuantity={setQuantity}
-            />
+            <div className="placeholder-button-row">
+              <p>{`$${item.price.toFixed(2)}`}</p>
+              <StockQuantity
+                totalSpent={totalSpent}
+                id={item.id}
+                price={item.price}
+                quantities={quantities}
+                setQuantity={setQuantity}
+              />
+            </div>
           </div>
         ))}
       </div>

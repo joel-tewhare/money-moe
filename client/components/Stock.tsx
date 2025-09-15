@@ -42,18 +42,20 @@ function Stock() {
 
   return (
     <>
-      <div className="placeholder-container">
+      <div className="placeholder-container-row">
         <div>
           <StockInfo stockName={data.description} />
         </div>
-        <h2>{`You have a budget of $${data.budget}`}</h2>
-        <StockProducts
-          totalSpent={totalSpent}
-          stock={data.stock}
-          quantities={quantities}
-          setQuantity={setQuantity}
-        />
-        <h2>{`TOTAL SPENT: $${totalSpent.toFixed(2)}`}</h2>
+        <div className="placeholder-container">
+          <h2>{`You have a budget of $${data.budget}`}</h2>
+          <StockProducts
+            totalSpent={totalSpent}
+            stock={data.stock}
+            quantities={quantities}
+            setQuantity={setQuantity}
+          />
+          <h2>{`TOTAL SPENT: $${totalSpent.toFixed(2)}`}</h2>
+        </div>
       </div>
     </>
   )

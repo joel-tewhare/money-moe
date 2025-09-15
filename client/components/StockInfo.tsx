@@ -12,7 +12,7 @@ interface StockInfoProps {
 function StockInfo({ stockName }: StockInfoProps) {
   const { name } = useOutletContext<NameContext>()
   return (
-    <div>
+    <div className="placeholder-section-info">
       <img className="moe" src={moe} alt={'moe'}></img>
       <h3>{`Wow ${name},`}</h3>
       <p>{`You've decided to sell ${stockName} - that's awesome!`}</p>

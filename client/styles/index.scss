@@ -13,6 +13,36 @@ body {
   justify-content: center;
 }
 
+.placeholder-container-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  min-height: 100vh;
+  justify-content: center;
+}
+
+.placeholder-section-info {
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  align-items: center;
+  min-height: 100vh;
+  justify-content: center;
+  margin: 3rem;
+  font-size: 14px;
+}
+
+.placeholder-section-row {
+  max-width: 500px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  margin: 1rem;
+}
+
 .moe {
   width: 100px;
   height: 100px
@@ -27,7 +57,21 @@ body {
   margin: 1rem
 }
 
+.placeholder-button-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.placeholder-button-row-2 {
+  height: 25px;
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem;
+}
+
 .placeholder-icon {
-  width: 100px;
-  height: 100px;
+  width: 150px;
+  height: 150px;
 }
