@@ -42,6 +42,9 @@ function Stock() {
       <div>
         <Link to={'/type'}>{'< BACK'}</Link>
       </div>
+      <div>
+        <Link to={'/pricing'}>{'Next >'}</Link>
+      </div>
       <div className="placeholder-container-row">
         <div>
           <StockInfo stockName={data.description} />
