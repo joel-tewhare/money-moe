@@ -1,7 +1,12 @@
+import { useOutletContext } from 'react-router'
+
 interface StockQuantityProps {
   totalSpent: number
   id: number
   price: number
+}
+
+interface StockProductsContext {
   quantities: { [id: number]: number }
   setQuantity: React.Dispatch<
     React.SetStateAction<{
@@ -10,13 +15,8 @@ interface StockQuantityProps {
   >
 }
 
-function StockQuantity({
-  totalSpent,
-  id,
-  price,
-  quantities,
-  setQuantity,
-}: StockQuantityProps) {
+function StockQuantity({ totalSpent, id, price }: StockQuantityProps) {
+  const { quantities, setQuantity } = useOutletContext<StockProductsContext>()
   const current = quantities[id] || 0
   //quantities state is an OBJECT by type. This variable gives a quantity NUMBER for each product, to use between the arrows in the return
 

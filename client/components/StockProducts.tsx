@@ -4,20 +4,9 @@ import StockQuantity from './StockQuantity'
 interface StockProductsProps {
   totalSpent: number
   stock: Stock[]
-  quantities: { [id: number]: number }
-  setQuantity: React.Dispatch<
-    React.SetStateAction<{
-      [id: number]: number
-    }>
-  >
 }
 
-function StockProducts({
-  totalSpent,
-  stock,
-  quantities,
-  setQuantity,
-}: StockProductsProps) {
+function StockProducts({ totalSpent, stock }: StockProductsProps) {
   return (
     <>
       <div className="placeholder-section-row">
@@ -35,8 +24,6 @@ function StockProducts({
                 totalSpent={totalSpent}
                 id={item.id}
                 price={item.price}
-                quantities={quantities}
-                setQuantity={setQuantity}
               />
             </div>
           </div>
