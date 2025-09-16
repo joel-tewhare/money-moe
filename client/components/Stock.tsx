@@ -1,4 +1,4 @@
-import { useOutletContext } from 'react-router'
+import { Link, useOutletContext } from 'react-router'
 import { getStock } from '../apis/apiClient'
 import { useQuery } from '@tanstack/react-query'
 import StockProducts from './StockProducts'
@@ -42,6 +42,9 @@ function Stock() {
 
   return (
     <>
+      <div>
+        <Link to={'/type'}>{'< BACK'}</Link>
+      </div>
       <div className="placeholder-container-row">
         <div>
           <StockInfo stockName={data.description} />
