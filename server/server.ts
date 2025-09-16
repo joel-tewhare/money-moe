@@ -3,6 +3,7 @@ import * as Path from 'node:path'
 
 import fruitRoutes from './routes/fruits.ts'
 import types from './routes/types.ts'
+import stock from './routes/stock.ts'
 
 const server = express()
 
@@ -10,6 +11,7 @@ server.use(express.json())
 
 server.use('/api/v1/fruits', fruitRoutes)
 server.use('/api/v1/types', types)
+server.use('/api/v1/stock', stock)
 
 //reminder: .use is an express function that says 'hey, for any request that matches this path, hand it over to this function or router'. It's a middle man between the api client and the selected route.
 

@@ -3,14 +3,17 @@ export interface Type {
   type: string
   description: string
 }
-export interface FoodDrink {
+export interface StockOption {
   id: number
+  type: string
+  description: string
   budget: number
   stock: Stock[]
 }
 
 export interface Stock {
-  id: string
+  id: number
   name: string
   price: number
+  image: string
 }
