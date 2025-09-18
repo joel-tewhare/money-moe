@@ -41,4 +41,4 @@ function PricingMarkup({ stock, retail }: PricingMarkupProps) {
 export default PricingMarkup
 
 //TO DO
-//Way to show live markup %?
+//Problem solve NaN showing on load for markup %, the || 0 check doesn't seem to work
