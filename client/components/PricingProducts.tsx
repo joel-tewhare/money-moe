@@ -6,11 +6,11 @@ interface QuantitiesContext {
   quantities: { [id: number]: number }
 }
 
-interface StockProductsProps {
+interface PricingProductsProps {
   stock: Stock[]
 }
 
-function PricingProducts({ stock }: StockProductsProps) {
+function PricingProducts({ stock }: PricingProductsProps) {
   const { quantities } = useOutletContext<QuantitiesContext>()
   const stockFiltered = stock.filter((res) => res && quantities[res.id] > 0)
   console.log(stockFiltered)
@@ -40,6 +40,3 @@ function PricingProducts({ stock }: StockProductsProps) {
 }
 
 export default PricingProducts
-
-//TO DO
-//Way to show live markup %?

@@ -3,14 +3,16 @@ import PricingInfo from './PricingInfo'
 import PricingProducts from './PricingProducts'
 import { getStock } from '../apis/apiClient'
 import { useQuery } from '@tanstack/react-query'
+import PricingMarkup from './PricingMarkup'
 
-interface OptionContext {
+interface PricingContext {
   option: number
   quantities: { [id: number]: number }
+  retail: { [id: number]: number }
 }
 
 function Pricing() {
-  const { option } = useOutletContext<OptionContext>()
+  const { option, retail } = useOutletContext<PricingContext>()
 
   const { data, isPending, error } = useQuery({
     queryKey: ['stock', option],
@@ -38,6 +40,7 @@ function Pricing() {
       <div className="placeholder-container-row">
         <div>
           <PricingInfo />
+          <PricingMarkup stock={data.stock} retail={retail} />
         </div>
         <div className="placeholder-container">
           <h2>{`Name your price`}</h2>
@@ -51,4 +54,6 @@ function Pricing() {
 export default Pricing
 
 //TO DO
-//Research alternatives to running useQuery (putting original higher up?)
+//Add button to complete section
+//Create fs.write request via api and route functions to create data object with user, product info
+//Writes object to a json file (will later update to database)

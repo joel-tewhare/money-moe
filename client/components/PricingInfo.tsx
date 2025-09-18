@@ -8,7 +8,7 @@ interface NameContext {
 function PriceInfo() {
   const { name } = useOutletContext<NameContext>()
   return (
-    <div className="placeholder-section-info">
+    <div className="placeholder-section-info-2">
       <img className="moe" src={moe} alt={'moe'}></img>
       <h3>{`OK ${name}, time to price your goods`}</h3>
       <p>{'INFO ABOUT RETAIL PRING (margin, markup etc)'}</p>
