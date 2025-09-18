@@ -33,7 +33,7 @@ function PricingRetail({ id, price }: StockQuantityProps) {
       >
         {'<'}
       </button>
-      <div>{'$' + current.toFixed(2)}</div>
+      <div>{`$${current.toFixed(2)}`}</div>
       <button
         onClick={() => {
           setRetail((prev) => ({

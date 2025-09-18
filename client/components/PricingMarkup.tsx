@@ -10,7 +10,7 @@ interface PricingMarkupProps {
   retail: { [id: number]: number }
 }
 
-function PricingProducts({ stock, retail }: PricingMarkupProps) {
+function PricingMarkup({ stock, retail }: PricingMarkupProps) {
   const { quantities } = useOutletContext<QuantitiesContext>()
   const stockFiltered = stock.filter((res) => res && quantities[res.id] > 0)
   console.log(stockFiltered)
@@ -38,7 +38,7 @@ function PricingProducts({ stock, retail }: PricingMarkupProps) {
   )
 }
 
-export default PricingProducts
+export default PricingMarkup
 
 //TO DO
 //Way to show live markup %?
