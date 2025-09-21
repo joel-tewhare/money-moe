@@ -25,11 +25,10 @@ function PricingMarkup({ stock, retail }: PricingMarkupProps) {
           <div className="placeholder-button-row" key={item.id}>
             <p>{item.name}</p>
             <p>
-              {`${
-                (((retail[item.id] - item.price) / item.price) * 100).toFixed(
-                  0,
-                ) || 0
-              }%`}
+              {`${(
+                ((retail[item.id] ?? item.price - item.price) / item.price) *
+                100
+              ).toFixed(0)}%`}
             </p>
           </div>
         ))}
@@ -40,5 +39,6 @@ function PricingMarkup({ stock, retail }: PricingMarkupProps) {
 
 export default PricingMarkup
 
-//TO DO
-//Problem solve NaN showing on load for markup %, the || 0 check doesn't seem to work
+//new learning: retail[item.id] ?? item.price - this ?? operator is like saying 'give me whats on the left if it's not null or undefined. Otherwise, fall back to what's on the right. It is a way of providing a safe default
+
+//toFixed() functions always return a string rather than a number
