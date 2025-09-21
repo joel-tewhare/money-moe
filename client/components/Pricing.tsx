@@ -37,6 +37,9 @@ function Pricing() {
       <div>
         <Link to={'/type'}>{'< BACK'}</Link>
       </div>
+      <div>
+        <Link to={'/finalise'}>{'Next >'}</Link>
+      </div>
       <div className="placeholder-container-row">
         <div>
           <PricingInfo />
