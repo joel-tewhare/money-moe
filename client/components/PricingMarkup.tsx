@@ -26,7 +26,7 @@ function PricingMarkup({ stock, retail }: PricingMarkupProps) {
             <p>{item.name}</p>
             <p>
               {`${(
-                ((retail[item.id] ?? item.price - item.price) / item.price) *
+                (((retail[item.id] ?? item.price) - item.price) / item.price) *
                 100
               ).toFixed(0)}%`}
             </p>
