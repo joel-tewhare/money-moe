@@ -12,3 +12,5 @@ function FinaliseQR() {
 }
 
 export default FinaliseQR
+
+//TO DO - look into QR generator libraries available with npm or Node as an option
