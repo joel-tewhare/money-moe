@@ -13,6 +13,6 @@ export async function getStock(id: number) {
 }
 
 export async function getThemes() {
-  const res = await request.get(`${rootURL}/types`)
+  const res = await request.get(`${rootURL}/themes`)
   return res.body as Theme[]
 }

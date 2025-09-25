@@ -31,14 +31,14 @@ function FinaliseTheme() {
 
   return (
     <div className="placeholder-section-row">
-      {data.map((chosen: Theme) => (
+      {data.map((theme: Theme) => (
         <button
-          key={chosen.id}
-          className="placeholder-button-row"
-          color={chosen.hex}
+          key={theme.id}
+          className="placeholder-button"
+          style={{ backgroundColor: theme.hex }}
           onClick={() => {
-            setBgTheme(chosen.hex)
-            console.log(chosen.hex)
+            setBgTheme(theme.hex)
+            console.log(theme.hex)
           }}
         ></button>
       ))}
