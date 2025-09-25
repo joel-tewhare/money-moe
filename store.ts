@@ -1,5 +1,5 @@
 import * as fs from 'node:fs/promises'
-import type { StockOption, Type } from './models/models'
+import type { StockOption, Theme, Type } from './models/models'
 
 export async function getAllTypes(): Promise<Type[]> {
   try {
@@ -41,3 +41,18 @@ export async function getStockById(id: number): Promise<StockOption | null> {
 
 //new learning: ?? - a tidy way to say, give me what's on the left. If there isn't anything, give me null
 //returning null instead of an error means when the data is passed back to the route, it can catch an error if it receives a null object
+
+export async function getAllThemes(): Promise<Theme[]> {
+  try {
+    const json = await fs.readFile('./client/data/themes.json', 'utf-8')
+    const data = JSON.parse(json)
+    return data
+  } catch (error: unknown) {
+    if (error instanceof Error) {
+      console.error(error.message)
+    } else {
+      console.log('getting themes failed')
+    }
+    return []
+  }
+}

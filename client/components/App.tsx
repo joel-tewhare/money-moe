@@ -7,6 +7,7 @@ function App() {
   const [quantities, setQuantity] = useState<{ [id: number]: number }>({})
   // this useState type is Typescript's way of saying 'it's an object where keys(id) are numbers, values are numbers
   const [retail, setRetail] = useState<{ [id: number]: number }>({})
+  const [bgTheme, setBgTheme] = useState('#FFFFF')
 
   return (
     <>
@@ -20,6 +21,8 @@ function App() {
           setQuantity,
           retail,
           setRetail,
+          bgTheme,
+          setBgTheme,
         }}
       />
     </>

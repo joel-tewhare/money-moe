@@ -17,3 +17,9 @@ export interface Stock {
   price: number
   image: string
 }
+
+export interface Theme {
+  id: number
+  hex: string
+  description: string
+}
