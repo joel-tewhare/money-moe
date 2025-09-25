@@ -4,15 +4,14 @@ import { useOutletContext } from 'react-router'
 import { getThemes } from '../apis/apiClient'
 
 interface ThemeContext {
-  bgTheme: string
   setBgTheme: React.Dispatch<React.SetStateAction<string>>
 }
 
 function FinaliseTheme() {
-  const { bgTheme, setBgTheme } = useOutletContext<ThemeContext>()
+  const { setBgTheme } = useOutletContext<ThemeContext>()
 
   const { data, isPending, error } = useQuery({
-    queryKey: ['theme', bgTheme],
+    queryKey: ['theme'],
     queryFn: () => getThemes(),
   })
   console.log(data)
