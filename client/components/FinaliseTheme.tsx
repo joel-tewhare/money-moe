@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Theme } from '../../models/models'
-import { getAllThemes } from '../../store'
 import { useOutletContext } from 'react-router'
+import { getThemes } from '../apis/apiClient'
 
 interface ThemeContext {
   bgTheme: string
@@ -13,7 +13,7 @@ function FinaliseTheme() {
 
   const { data, isPending, error } = useQuery({
     queryKey: ['theme', bgTheme],
-    queryFn: () => getAllThemes(),
+    queryFn: () => getThemes(),
   })
   console.log(data)
 
