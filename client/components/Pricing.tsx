@@ -35,7 +35,7 @@ function Pricing() {
   return (
     <>
       <div>
-        <Link to={'/type'}>{'< BACK'}</Link>
+        <Link to={'/stock'}>{'< BACK'}</Link>
       </div>
       <div>
         <Link to={'/finalise'}>{'Next >'}</Link>
