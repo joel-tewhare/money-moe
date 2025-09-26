@@ -1,6 +1,6 @@
 export async function up(knex) {
   return knex.schema.createTable('products', (table) => {
-    table.increments('id')
+    table.integer('id')
     table.integer('user_id').references('user.id')
     table.integer('product_option_id').references('product_option.id')
     table.string('product')
@@ -15,3 +15,5 @@ export async function down(knex) {
 }
 
 //new learning: .decimal is a fixed point number. The first number that follows the string lets you specify the max total digits there can be. The second number notes the max amount of numbers after the decimal. Good for money/prices
+
+//this migration doesn't need an incrementing id as we want them to match our ids in our hardcoded json data. This applies to all migrations except 'user' (we want a new id generated with every new user)
