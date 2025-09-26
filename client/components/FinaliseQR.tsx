@@ -4,10 +4,13 @@ function FinaliseQR() {
   //new learning: encodeURIComponent() is a function that can turn url into url-encoded format
 
   return (
-    <img
-      src={`https://image-charts.com/chart?chs=200x200&cht=qr&chl=${encoded}&choe=UTF-8`}
-      alt={'QR Code'}
-    ></img>
+    <div className="placeholder-section-row">
+      <h3>{'Have friends join as customers using the QR code'}</h3>
+      <img
+        src={`https://image-charts.com/chart?chs=200x200&cht=qr&chl=${encoded}&choe=UTF-8`}
+        alt={'QR Code'}
+      ></img>
+    </div>
   )
 }
 

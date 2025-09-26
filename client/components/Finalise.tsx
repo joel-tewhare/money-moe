@@ -6,8 +6,10 @@ function Finalise() {
     <>
       <div className="placeholder-container">
         <h1>You&apos;re nearly there!</h1>
-        <FinaliseTheme />
-        <FinaliseQR />
+        <div className="placeholder-container-row">
+          <FinaliseTheme />
+          <FinaliseQR />
+        </div>
       </div>
     </>
   )

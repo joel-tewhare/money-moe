@@ -30,6 +30,7 @@ function FinaliseTheme() {
 
   return (
     <div className="placeholder-section-row">
+      <h3>{'Choose a different colour for your store (optional):'}</h3>
       {data.map((theme: Theme) => (
         <button
           key={theme.id}
