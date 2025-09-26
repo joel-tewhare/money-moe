@@ -4,11 +4,11 @@ import { useOutletContext } from 'react-router'
 import { getThemes } from '../apis/apiClient'
 
 interface ThemeContext {
-  setBgTheme: React.Dispatch<React.SetStateAction<string>>
+  setTheme: React.Dispatch<React.SetStateAction<string>>
 }
 
 function FinaliseTheme() {
-  const { setBgTheme } = useOutletContext<ThemeContext>()
+  const { setTheme } = useOutletContext<ThemeContext>()
 
   const { data, isPending, error } = useQuery({
     queryKey: ['theme'],
@@ -38,7 +38,7 @@ function FinaliseTheme() {
           className="placeholder-button-theme"
           style={{ backgroundColor: theme.hex }}
           onClick={() => {
-            setBgTheme(theme.hex)
+            setTheme(theme.hex)
             console.log(theme.hex)
           }}
         ></button>
