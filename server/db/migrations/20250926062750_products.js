@@ -1,0 +1,18 @@
+export async function up(knex) {
+  return knex.schema.createTable('products', (table) => {
+    table.increments('id')
+    table.string('name')
+    table.integer('user_id').references('user.id')
+    table.integer('product_option_id').references('product_option.id')
+    table.string('product')
+    table.decimal('cost_price', 6, 2)
+    table.integer('quantity')
+    table.decimal('retail_price', 6, 2)
+  })
+}
+
+export async function down(knex) {
+  return knex.schema.dropTable('products')
+}
+
+//new learning: .decimal is a fixed point number. The first number that follows the string lets you specify the max total digits there can be. The second number notes the max amount of numbers after the decimal. Good for money/prices
