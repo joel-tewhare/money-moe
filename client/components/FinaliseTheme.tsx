@@ -33,7 +33,8 @@ function FinaliseTheme() {
       {data.map((theme: Theme) => (
         <button
           key={theme.id}
-          className="placeholder-button"
+          title={theme.description}
+          className="placeholder-button-theme"
           style={{ backgroundColor: theme.hex }}
           onClick={() => {
             setBgTheme(theme.hex)
