@@ -23,3 +23,17 @@ export interface Theme {
   hex: string
   description: string
 }
+
+//draft types for upcoming finaliseButton component
+export interface Product {
+  productName: string
+  quantity: number
+  retailPrice: number
+}
+
+export interface StoreProfile {
+  name: string
+  theme: string
+  productOptionId: number
+  products: Product[]
+}

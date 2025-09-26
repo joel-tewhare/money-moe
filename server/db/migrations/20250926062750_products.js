@@ -3,7 +3,7 @@ export async function up(knex) {
     table.integer('id')
     table.integer('user_id').references('user.id')
     table.integer('product_option_id').references('product_option.id')
-    table.string('product')
+    table.string('product_name')
     table.decimal('cost_price', 6, 2)
     table.integer('quantity')
     table.decimal('retail_price', 6, 2)
