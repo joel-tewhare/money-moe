@@ -31,5 +31,5 @@ export interface StoreProfile {
   name: string
   theme: string
   productOptionId: number
-  products: Product[]
+  products: Stock[]
 }
