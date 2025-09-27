@@ -5,7 +5,11 @@ import StockProducts from './StockProducts'
 import StockInfo from './StockInfo'
 
 interface OptionContext {
-  option: number
+  option: {
+    id: number
+    type: string
+    description: string
+  } | null
   quantities: { [id: number]: number }
 }
 
@@ -13,10 +17,16 @@ function Stock() {
   const { option, quantities } = useOutletContext<OptionContext>()
 
   const { data, isPending, error } = useQuery({
-    queryKey: ['stock', option],
-    queryFn: () => getStock(option),
+    queryKey: ['stock', option?.id],
+    queryFn: () => getStock(option!.id),
+    enabled: !!option,
   })
   console.log(data)
+
+  //option? = accept if not null or undefined, otherwise return undefined
+  //option! = assert that option is definitely a value and not null or undefined
+  //!!option = enabled function check to run useQuery ONLY if option is not null
+  //all three help safety of using option
 
   if (isPending) {
     return <p>Loading...</p>

@@ -43,9 +43,18 @@ export async function getStockById(id: number): Promise<StockOption | null> {
   }
 
   //single out products based on type
-  const selectedProducts = await connection('products').where({
-    product_option_id: id,
-  })
+  const selectedProducts = await connection('products')
+    .where({
+      product_option_id: id,
+    })
+    .select(
+      'id',
+      'product_name as productName',
+      'cost_price as costPrice',
+      'quantity',
+      'retail_price as retailPrice',
+      'image',
+    )
 
   //object to mirror StockOption type
   const result: StockOption = {

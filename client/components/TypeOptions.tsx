@@ -1,13 +1,16 @@
-//options data should be received via API, mapped to separate divs
-//on click, option state should update, navigate to /stock
-
 import { useQuery } from '@tanstack/react-query'
 import { useNavigate, useOutletContext } from 'react-router'
 import { getTypes } from '../apis/apiClient'
 import { Type } from '../../models/models'
 
 interface OptionContext {
-  setOption: React.Dispatch<React.SetStateAction<number>>
+  setOption: React.Dispatch<
+    React.SetStateAction<{
+      id: number
+      type: string
+      description: string
+    } | null>
+  >
 }
 
 function TypeOptions() {
@@ -39,9 +42,12 @@ function TypeOptions() {
           <button
             className="placeholder-button"
             onClick={() => {
-              setOption(option.id)
+              setOption({
+                id: option.id,
+                type: option.type,
+                description: option.description,
+              })
               navigate('/stock')
-              console.log(option.id)
             }}
             key={option.id}
           >
