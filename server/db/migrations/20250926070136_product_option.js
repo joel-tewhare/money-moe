@@ -1,6 +1,6 @@
 export async function up(knex) {
-  return knex.schema.createTable('stock_option', (table) => {
-    table.integer('id')
+  return knex.schema.createTable('product_option', (table) => {
+    table.integer('id').primary()
     table.integer('user_id').references('user.id')
     table.string('type')
     table.string('description')
@@ -9,5 +9,5 @@ export async function up(knex) {
 }
 
 export async function down(knex) {
-  return knex.schema.dropTable('stock_option')
+  return knex.schema.dropTable('product_option')
 }

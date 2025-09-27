@@ -1,6 +1,6 @@
 export async function up(knex) {
   return knex.schema.createTable('products', (table) => {
-    table.integer('id')
+    table.integer('id').primary()
     table.integer('user_id').references('user.id')
     table.integer('product_option_id').references('product_option.id')
     table.string('product_name')

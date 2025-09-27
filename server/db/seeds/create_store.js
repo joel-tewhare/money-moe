@@ -1,7 +1,7 @@
 export async function seed(knex) {
   // Delete entries
   await knex('products').del()
-  await knex('stock_option').del()
+  await knex('product_option').del()
   await knex('theme').del()
   await knex('user').del()
 
@@ -12,7 +12,7 @@ export async function seed(knex) {
     { id: 3, name: 'Kat' },
   ])
 
-  await knex('stock_option').insert([
+  await knex('product_option').insert([
     {
       id: 1,
       user_id: 1,
