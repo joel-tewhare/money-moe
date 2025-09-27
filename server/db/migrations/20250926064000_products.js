@@ -7,6 +7,7 @@ export async function up(knex) {
     table.decimal('cost_price', 6, 2)
     table.integer('quantity')
     table.decimal('retail_price', 6, 2)
+    table.string('image')
   })
 }
 

@@ -1,6 +1,6 @@
 import knex from 'knex'
 import config from './knexfile.js'
-import { StockOption, Theme, Type } from '../../models/models.js'
+import { Stock, StockOption, Theme, Type } from '../../models/models.js'
 
 type Environment = 'development' | 'production' | 'test'
 const env = (process.env.NODE_ENV as Environment) || 'development'
@@ -15,6 +15,19 @@ export async function getAllTypes(): Promise<Type[]> {
   )
 
   return types
+}
+
+export async function getAllStock(): Promise<Stock[]> {
+  const products = await connection('products').select(
+    'id',
+    'product_name as productName',
+    'cost_price as costPrice',
+    'quantity',
+    'retail_price as retailPrice',
+    'image',
+  )
+
+  return products
 }
 
 export async function getStockById(id: number): Promise<StockOption | null> {

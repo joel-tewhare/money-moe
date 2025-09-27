@@ -54,6 +54,7 @@ export async function seed(knex) {
       cost_price: 2.5,
       quantity: 5,
       retail_price: 5.5,
+      image: 'donut',
     },
     {
       id: 2,
@@ -63,6 +64,7 @@ export async function seed(knex) {
       cost_price: 4.5,
       quantity: 5,
       retail_price: 10.5,
+      image: 'burger',
     },
     {
       id: 3,
@@ -72,6 +74,7 @@ export async function seed(knex) {
       cost_price: 3.0,
       quantity: 5,
       retail_price: 5.5,
+      image: 'fries',
     },
     {
       id: 4,
@@ -81,6 +84,7 @@ export async function seed(knex) {
       cost_price: 2.0,
       quantity: 5,
       retail_price: 5.0,
+      image: 'soup',
     },
     {
       id: 5,
@@ -90,6 +94,7 @@ export async function seed(knex) {
       cost_price: 3.0,
       quantity: 8,
       retail_price: 5.0,
+      image: 'soup',
     },
     {
       id: 6,
@@ -99,6 +104,7 @@ export async function seed(knex) {
       cost_price: 2.5,
       quantity: 8,
       retail_price: 6.0,
+      image: 'coffee',
     },
   ])
 }

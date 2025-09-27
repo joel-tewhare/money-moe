@@ -13,8 +13,10 @@ export interface StockOption {
 
 export interface Stock {
   id: number
-  name: string
-  price: number
+  productName: string
+  costPrice: number
+  quantity: number
+  retailPrice: number
   image: string
 }
 
@@ -24,13 +26,16 @@ export interface Theme {
   description: string
 }
 
-//draft types for upcoming finaliseButton component
 export interface Product {
+  id: number
   productName: string
+  costPrice: number
   quantity: number
   retailPrice: number
+  image: string
 }
 
+//draft types for upcoming finaliseButton component
 export interface StoreProfile {
   name: string
   theme: string
