@@ -1,11 +1,21 @@
 import knex from 'knex'
 import config from './knexfile.js'
-import { StockOption, Theme } from '../../models/models.js'
+import { StockOption, Theme, Type } from '../../models/models.js'
 
 type Environment = 'development' | 'production' | 'test'
 const env = (process.env.NODE_ENV as Environment) || 'development'
 
 const connection = knex(config[env])
+
+export async function getAllTypes(): Promise<Type[]> {
+  const types = await connection('product_option').select(
+    'id',
+    'type',
+    'description',
+  )
+
+  return types
+}
 
 export async function getStockById(id: number): Promise<StockOption | null> {
   //single out product type
