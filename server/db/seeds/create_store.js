@@ -13,15 +13,36 @@ export async function seed(knex) {
   ])
 
   await knex('product_option').insert([
-    { id: 1, user_id: 1, description: 'Food & Drink' },
-    { id: 2, user_id: 2, description: 'Clothes' },
-    { id: 3, user_id: 3, description: 'Tools & Electronics' },
+    {
+      id: 1,
+      user_id: 1,
+      type: 'food-drink',
+      description: 'Food & Drink',
+      budget: 100.0,
+    },
+    {
+      id: 2,
+      user_id: 2,
+      type: 'clothes',
+      description: 'Clothes',
+      budget: 200.0,
+    },
+    {
+      id: 3,
+      user_id: 3,
+      type: 'tools-electronics',
+      description: 'Tools & Electronics',
+      budget: 250.0,
+    },
   ])
 
   await knex('theme').insert([
-    { id: 2, user_id: 1, theme: '#FFF9C4' },
-    { id: 4, user_id: 2, theme: '#B2EBF2' },
-    { id: 3, user_id: 3, theme: '#C8E6C9' },
+    { id: 1, user_id: 1, hex: '#FADADD', description: 'light pink' },
+    { id: 2, user_id: 1, hex: '#FFF9C4', description: 'pale yellow' },
+    { id: 3, user_id: 2, hex: '#C8E6C9', description: 'mint green' },
+    { id: 4, user_id: 2, hex: '#B2EBF2', description: 'soft aqua' },
+    { id: 5, user_id: 3, hex: '#FFE0B2', description: 'pastel peach' },
+    { id: 6, user_id: 3, hex: '#E1BEE7', description: 'lavender' },
   ])
 
   await knex('products').insert([
@@ -29,28 +50,55 @@ export async function seed(knex) {
       id: 1,
       user_id: 1,
       product_option_id: 1,
-      product: 'Donut',
+      product_name: 'Donut',
       cost_price: 2.5,
       quantity: 5,
       retail_price: 5.5,
     },
     {
-      id: 3,
+      id: 2,
       user_id: 1,
       product_option_id: 1,
-      product: 'Fries',
+      product_name: 'Burger',
+      cost_price: 4.5,
+      quantity: 5,
+      retail_price: 10.5,
+    },
+    {
+      id: 3,
+      user_id: 2,
+      product_option_id: 1,
+      product_name: 'Fries',
       cost_price: 3.0,
-      quantity: 3,
+      quantity: 5,
       retail_price: 5.5,
     },
     {
-      id: 5,
-      user_id: 1,
+      id: 4,
+      user_id: 2,
       product_option_id: 1,
-      product: 'Juice',
+      product_name: 'Soup',
+      cost_price: 2.0,
+      quantity: 5,
+      retail_price: 5.0,
+    },
+    {
+      id: 5,
+      user_id: 3,
+      product_option_id: 1,
+      product_name: 'Juice',
       cost_price: 3.0,
       quantity: 8,
       retail_price: 5.0,
+    },
+    {
+      id: 6,
+      user_id: 3,
+      product_option_id: 1,
+      product_name: 'Coffee',
+      cost_price: 2.5,
+      quantity: 8,
+      retail_price: 6.0,
     },
   ])
 }
