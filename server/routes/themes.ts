@@ -1,5 +1,5 @@
 import express from 'express'
-import { getAllThemes } from '../../store'
+import { getAllThemes } from '../db/connection'
 
 const router = express.Router()
 
