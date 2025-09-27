@@ -23,10 +23,11 @@ function PricingMarkup({ stock, retail }: PricingMarkupProps) {
         <h3>{`How much markup are you adding to your products?`}</h3>
         {stockFiltered.map((item: Stock) => (
           <div className="placeholder-button-row" key={item.id}>
-            <p>{item.name}</p>
+            <p>{item.productName}</p>
             <p>
               {`${(
-                (((retail[item.id] ?? item.price) - item.price) / item.price) *
+                (((retail[item.id] ?? item.costPrice) - item.costPrice) /
+                  item.costPrice) *
                 100
               ).toFixed(0)}%`}
             </p>

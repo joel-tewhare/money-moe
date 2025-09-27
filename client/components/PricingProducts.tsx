@@ -26,11 +26,11 @@ function PricingProducts({ stock }: PricingProductsProps) {
               src={`/images/${item.image}.png`}
               alt={item.image}
             />
-            <p>{`${item.name} (Cost: $${item.price.toFixed(2)})`}</p>
+            <p>{`${item.productName} (Cost: $${item.costPrice.toFixed(2)})`}</p>
             <p>{`Quantity: ${quantities[item.id]}`}</p>
             <div className="placeholder-button-row">
               <p>{'Retail Price:'}</p>
-              <PricingRetail id={item.id} price={item.price} />
+              <PricingRetail id={item.id} price={item.costPrice} />
             </div>
           </div>
         ))}
