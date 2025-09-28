@@ -10,16 +10,7 @@ interface OptionContext {
     type: string
     description: string
   } | null
-  quantities: {
-    [id: number]: {
-      id: number
-      productName: string
-      costPrice: number
-      quantity: number
-      retailPrice: number
-      image: string
-    }
-  }
+  quantities: { [id: number]: number }
 }
 
 function Stock() {
@@ -49,17 +40,10 @@ function Stock() {
     return <p>Stock not found</p>
   }
 
-  //logic flow for totalSpent variable
-  //reduce function to sum total all product quantities * their cost price
-  //productQuantity = quantity with safety checks for undefined or null and default to 0
-  //productTotal = computes total cost
-  //sum + productTotal = running total\
-  // 0 = initial starting value for reduce()
+  //logic flow for totalSpent variable = reduce() iterates over all products in stock array > sum keeps running total of values (starting from 0) > current quantity of each product.id (0 if no quantity) multiplied by it's price
 
   const totalSpent = data.stock.reduce((sum, product) => {
-    const productQuantity = quantities[Number(product.id)]?.quantity ?? 0
-    const productTotal = productQuantity * product.costPrice
-    return sum + productTotal
+    return sum + (quantities[Number(product.id)] || 0) * product.costPrice
   }, 0)
   console.log(totalSpent)
 
