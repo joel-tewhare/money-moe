@@ -32,7 +32,7 @@ interface StockProductsContext {
 
 function StockQuantity({ totalSpent, id }: StockQuantityProps) {
   const { quantities, setQuantity } = useOutletContext<StockProductsContext>()
-  const current = quantities[id].quantity || 0
+  const current = quantities[id]?.quantity ?? 0
 
   return (
     <div className="placeholder-button-row-2">
