@@ -13,10 +13,14 @@ function App() {
   //useState type = way of saying 'it's an object where keys(id) are numbers, values are numbers
 
   const [retail, setRetail] = useState<{ [id: number]: number }>({})
-  const [theme, setTheme] = useState('#C8E6C9')
+  const [theme, setTheme] = useState<{
+    id: number
+    hex: string
+    description: string
+  }>({ id: 3, hex: '#C8E6C9', description: 'mint green' })
 
   return (
-    <div style={{ backgroundColor: theme }}>
+    <div style={{ backgroundColor: theme.hex }}>
       <Outlet
         context={{
           name,

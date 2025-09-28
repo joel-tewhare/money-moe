@@ -4,7 +4,13 @@ import { useOutletContext } from 'react-router'
 import { getThemes } from '../apis/apiClient'
 
 interface ThemeContext {
-  setTheme: React.Dispatch<React.SetStateAction<string>>
+  setTheme: React.Dispatch<
+    React.SetStateAction<{
+      id: number
+      hex: string
+      description: string
+    }>
+  >
 }
 
 function FinaliseTheme() {
@@ -38,8 +44,12 @@ function FinaliseTheme() {
           className="placeholder-button-theme"
           style={{ backgroundColor: theme.hex }}
           onClick={() => {
-            setTheme(theme.hex)
-            console.log(theme.hex)
+            setTheme({
+              id: theme.id,
+              hex: theme.hex,
+              description: theme.description,
+            })
+            console.log(theme)
           }}
         ></button>
       ))}
