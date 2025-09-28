@@ -3,22 +3,36 @@ import { useOutletContext } from 'react-router'
 interface StockQuantityProps {
   totalSpent: number
   id: number
-  price: number
 }
 
 interface StockProductsContext {
-  quantities: { [id: number]: number }
+  quantities: {
+    [id: number]: {
+      id: number
+      productName: string
+      costPrice: number
+      quantity: number
+      retailPrice: number
+      image: string
+    }
+  }
   setQuantity: React.Dispatch<
     React.SetStateAction<{
-      [id: number]: number
+      [id: number]: {
+        id: number
+        productName: string
+        costPrice: number
+        quantity: number
+        retailPrice: number
+        image: string
+      }
     }>
   >
 }
 
-function StockQuantity({ totalSpent, id, price }: StockQuantityProps) {
+function StockQuantity({ totalSpent, id }: StockQuantityProps) {
   const { quantities, setQuantity } = useOutletContext<StockProductsContext>()
-  const current = quantities[id] || 0
-  //quantities state is an OBJECT by type. This variable gives a quantity NUMBER for each product, to use between the arrows in the return
+  const current = quantities[id].quantity || 0
 
   return (
     <div className="placeholder-button-row-2">
@@ -27,7 +41,7 @@ function StockQuantity({ totalSpent, id, price }: StockQuantityProps) {
           if (current > 0) {
             setQuantity((prev) => ({
               ...prev,
-              [id]: current - 1,
+              [id]: { ...prev[id], quantity: current - 1 },
             }))
           }
         }}
@@ -37,11 +51,11 @@ function StockQuantity({ totalSpent, id, price }: StockQuantityProps) {
       <div>{current}</div>
       <button
         onClick={() => {
-          const totalCheck = totalSpent + price * 1
+          const totalCheck = totalSpent + quantities[id].costPrice * 1
           if (totalCheck <= 100) {
             setQuantity((prev) => ({
               ...prev,
-              [id]: current + 1,
+              [id]: { ...prev[id], quantity: current + 1 },
             }))
           }
         }}
@@ -54,6 +68,6 @@ function StockQuantity({ totalSpent, id, price }: StockQuantityProps) {
 
 export default StockQuantity
 
-//logic flow for buttons = user clicks arrow > onClick triggers to set state > updated state is a copy of all current product quantities with an increase/decrease to a particular product quantity.
+//logic flow for buttons = user clicks arrow > onClick triggers to set state > ...prev keeps all other products unchanged > ...prev[id] keeps all other properties of this product unchanged while updating only 'quantity' with -1 or +1
 
-//new learning: totalCheck - variable created with props. It adds the current total budget spent plus 1 x the price of the current product. This can be used to precheck if this makes the new totalSpent <= the budget. ONLY if it does, then let the user increase the quantity + 1
+//new learning: totalCheck - variable created with context parameters. It adds the current total budget spent plus 1 x the price of the current product. This can be used to precheck if this makes the new totalSpent <= the budget. ONLY if it does, then let the user increase the quantity + 1
