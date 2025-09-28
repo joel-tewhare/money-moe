@@ -21,8 +21,6 @@ function App() {
     }
   }>({})
 
-  const [retail, setRetail] = useState<{ [id: number]: number }>({})
-
   const [theme, setTheme] = useState<{
     id: number
     hex: string
@@ -39,8 +37,6 @@ function App() {
           setOption,
           quantities,
           setQuantity,
-          retail,
-          setRetail,
           theme,
           setTheme,
         }}
