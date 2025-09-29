@@ -26,10 +26,9 @@ export interface Theme {
   description: string
 }
 
-//draft types for upcoming finaliseButton component
 export interface StoreProfile {
   name: string
-  theme: string
-  productOptionId: number
-  products: Stock[]
+  option: number
+  theme: number
+  stock: Stock[]
 }

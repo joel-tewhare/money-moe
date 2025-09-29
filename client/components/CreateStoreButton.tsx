@@ -33,8 +33,8 @@ function CreateStoreButton() {
 
   const storeProfile = {
     name,
-    option: option?.id,
-    theme: theme.id,
+    optionId: option?.id,
+    themeId: theme.id,
     stock: stockPayload,
   }
   console.log(storeProfile)
