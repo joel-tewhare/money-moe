@@ -1,9 +1,12 @@
 export async function up(knex) {
   return knex.schema.createTable('stores', (table) => {
     table.increments('id')
-    table.string('name')
-    table.integer('product_option_id').reference('product_option.id')
-    table.integer('theme_id').reference('theme.id')
+    table.string('name').notNullable()
+    table
+      .integer('product_option_id')
+      .references('product_option.id')
+      .notNullable()
+    table.integer('theme_id').references('theme.id').notNullable()
   })
 }
 
