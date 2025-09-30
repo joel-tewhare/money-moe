@@ -44,3 +44,8 @@ function CreateStoreButton() {
   return <button>{'Create Store'}</button>
 }
 export default CreateStoreButton
+
+//TO DO
+//Buiild onClick in component
+//Do you still need StoreProfile type? Maybe for upcoming components?
+//Refactor may be possible to remove quantity and retail price from current 'products' table - check code
