@@ -32,3 +32,7 @@ export interface StoreProfile {
   theme: number
   stock: Stock[]
 }
+
+export interface StoreConfirm {
+  storeId: number
+}

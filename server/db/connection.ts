@@ -1,6 +1,12 @@
 import knex from 'knex'
 import config from './knexfile.js'
-import { Stock, StockOption, Theme, Type } from '../../models/models.js'
+import {
+  Stock,
+  StockOption,
+  StoreConfirm,
+  Theme,
+  Type,
+} from '../../models/models.js'
 
 type Environment = 'development' | 'production' | 'test'
 const env = (process.env.NODE_ENV as Environment) || 'development'
@@ -78,7 +84,7 @@ export async function addNewProfile(
   productOptionId: number,
   themeId: number,
   stock: Stock[],
-): Promise<void> {
+): Promise<StoreConfirm> {
   const [storeId] = await connection('stores').insert({
     name,
     product_option_id: productOptionId,
@@ -97,6 +103,10 @@ export async function addNewProfile(
   })
 
   await connection('store_stock').insert(storeStock)
+
+  const storeConfirm = { storeId }
+
+  return storeConfirm
 }
 
 //TO DO
