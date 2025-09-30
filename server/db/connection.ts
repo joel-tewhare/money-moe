@@ -109,9 +109,4 @@ export async function addNewProfile(
   return storeConfirm
 }
 
-//TO DO
-//Buiild backwards from there > route > api client function > input into onClick in component
-//Do you still need StoreProfile type? Maybe for upcoming components?
-//Refactor may be possible to remove quantity and retail price from current 'products' table - check code
-
 export default connection
