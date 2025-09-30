@@ -75,13 +75,13 @@ export async function getAllThemes(): Promise<Theme[]> {
 
 export async function addNewProfile(
   name: string,
-  optionId: number,
+  productOptionId: number,
   themeId: number,
   stock: Stock[],
 ): Promise<void> {
   const [storeId] = await connection('stores').insert({
     name,
-    option_id: optionId,
+    product_option_id: productOptionId,
     theme_id: themeId,
   })
   //new learning: Promise<void> is like saying "this function is async but we don't need any particular type back"
@@ -100,7 +100,6 @@ export async function addNewProfile(
 }
 
 //TO DO
-//Create migrations for these two tables
 //Buiild backwards from there > route > api client function > input into onClick in component
 //Do you still need StoreProfile type? Maybe for upcoming components?
 //Refactor may be possible to remove quantity and retail price from current 'products' table - check code
