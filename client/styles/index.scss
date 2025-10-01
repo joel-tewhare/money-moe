@@ -66,6 +66,17 @@ body {
   margin: 1rem
 }
 
+.placeholder-button-theme {
+  border: 2px;
+  border-style: solid;
+  border-color: black;
+  background: none;
+  width: 180px;
+  height: 180px;
+  padding: 1rem;
+  margin: 1rem
+}
+
 .placeholder-button-row {
   display: flex;
   flex-direction: row;

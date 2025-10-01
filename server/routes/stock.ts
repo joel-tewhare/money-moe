@@ -1,5 +1,5 @@
 import express from 'express'
-import { getStockById } from '../../store'
+import { getStockById } from '../db/connection'
 
 const router = express.Router()
 

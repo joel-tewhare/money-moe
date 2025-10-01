@@ -6,7 +6,11 @@ import { useQuery } from '@tanstack/react-query'
 import PricingMarkup from './PricingMarkup'
 
 interface PricingContext {
-  option: number
+  option: {
+    id: number
+    type: string
+    description: string
+  } | null
   quantities: { [id: number]: number }
   retail: { [id: number]: number }
 }
@@ -15,8 +19,9 @@ function Pricing() {
   const { option, retail } = useOutletContext<PricingContext>()
 
   const { data, isPending, error } = useQuery({
-    queryKey: ['stock', option],
-    queryFn: () => getStock(option),
+    queryKey: ['stock', option?.id],
+    queryFn: () => getStock(option!.id),
+    enabled: !!option,
   })
   console.log(data)
 
@@ -35,7 +40,7 @@ function Pricing() {
   return (
     <>
       <div>
-        <Link to={'/type'}>{'< BACK'}</Link>
+        <Link to={'/stock'}>{'< BACK'}</Link>
       </div>
       <div>
         <Link to={'/finalise'}>{'Next >'}</Link>
@@ -55,8 +60,3 @@ function Pricing() {
 }
 
 export default Pricing
-
-//TO DO
-//Add button to complete section
-//Create fs.write request via api and route functions to create data object with user, product info
-//Writes object to a json file (will later update to database)

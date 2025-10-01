@@ -17,13 +17,13 @@ function StockProducts({ totalSpent, stock }: StockProductsProps) {
               src={`/images/${item.image}.png`}
               alt={item.image}
             />
-            <p>{item.name}</p>
+            <p>{item.productName}</p>
             <div className="placeholder-button-row">
-              <p>{`$${item.price.toFixed(2)}`}</p>
+              <p>{`$${item.costPrice.toFixed(2)}`}</p>
               <StockQuantity
                 totalSpent={totalSpent}
                 id={item.id}
-                price={item.price}
+                price={item.costPrice}
               />
             </div>
           </div>

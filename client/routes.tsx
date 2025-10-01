@@ -12,6 +12,7 @@ import Pricing from './components/Pricing'
 import Finalise from './components/Finalise'
 import Pos from './components/Pos'
 import Summary from './components/Summary'
+import FinaliseQRPage from './components/FinaliseQRPage'
 
 const routes = createRoutesFromElements(
   <Route path="/" element={<App />}>
@@ -22,6 +23,7 @@ const routes = createRoutesFromElements(
     <Route path="finalise" element={<Finalise />} />
     <Route path="pos" element={<Pos />} />
     <Route path="summary" element={<Summary />} />
+    <Route path="qrcode" element={<FinaliseQRPage />} />
   </Route>,
 )
 

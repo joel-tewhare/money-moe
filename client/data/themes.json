@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "hex": "#FADADD",
+    "description": "light pink"
+  },
+  {
+    "id": 2,
+    "hex": "#FFF9C4",
+    "description": "pale yellow"
+  },
+  {
+    "id": 3,
+    "hex": "#C8E6C9",
+    "description": "mint green"
+  },
+  {
+    "id": 4,
+    "hex": "#B2EBF2",
+    "description": "soft aqua"
+  },
+  {
+    "id": 5,
+    "hex": "#FFE0B2",
+    "description": "pastel peach"
+  },
+  {
+    "id": 6,
+    "hex": "#E1BEE7",
+    "description": "lavender"
+  }
+]

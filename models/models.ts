@@ -13,7 +13,32 @@ export interface StockOption {
 
 export interface Stock {
   id: number
-  name: string
-  price: number
+  productName: string
+  costPrice: number
+  quantity: number
+  retailPrice: number
   image: string
+}
+
+export interface Theme {
+  id: number
+  hex: string
+  description: string
+}
+
+interface StoreStock {
+  id: number
+  quantity: number
+  retailPrice: number
+}
+
+export interface StoreProfile {
+  name: string
+  productOptionId: number
+  themeId: number
+  stock: StoreStock[]
+}
+
+export interface StoreConfirm {
+  storeId: number
 }
