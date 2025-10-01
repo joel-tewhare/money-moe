@@ -1,4 +1,6 @@
-import { useOutletContext } from 'react-router'
+import { useNavigate, useOutletContext } from 'react-router'
+import useAddStoreProfile from '../hooks/use-add-store'
+import { StoreProfile } from '../../models/models'
 
 interface CreateStoreContext {
   name: string
@@ -31,9 +33,9 @@ function CreateStoreButton() {
   //we iterate over each to shape object as productId, quantity, retailPrice
   //example = { productId: 5, quantity: 1, retailPrice: 3.50 }
 
-  const storeProfile = {
+  const storeProfile: StoreProfile = {
     name,
-    optionId: option?.id,
+    productOptionId: option!.id,
     themeId: theme.id,
     stock: stockPayload,
   }
@@ -41,11 +43,31 @@ function CreateStoreButton() {
 
   //new learning: 'payload' - actual data sent or received in a network request
 
-  return <button>{'Create Store'}</button>
+  const addStore = useAddStoreProfile()
+  const navigate = useNavigate()
+
+  const handleClick = async () => {
+    try {
+      await addStore.mutateAsync(storeProfile)
+      navigate(`/pos`)
+    } catch (error) {
+      console.log(error)
+    }
+  }
+
+  if (addStore.isPending) {
+    return <p>Creating store...</p>
+  }
+
+  if (addStore.isError) {
+    return <p>Could not create store</p>
+  }
+
+  return <button onClick={handleClick}>Create Store</button>
 }
 export default CreateStoreButton
 
 //TO DO
-//Buiild onClick in component
-//Do you still need StoreProfile type? Maybe for upcoming components?
 //Refactor may be possible to remove quantity and retail price from current 'products' table - check code
+//stretch: learn how to add a confirmation from user before triggering mutation
+//stretch: confirmation store is created before navigating

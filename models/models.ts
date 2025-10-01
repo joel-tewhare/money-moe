@@ -26,11 +26,17 @@ export interface Theme {
   description: string
 }
 
+interface StoreStock {
+  productId: number
+  quantity: number
+  retailPrice: number
+}
+
 export interface StoreProfile {
   name: string
-  option: number
-  theme: number
-  stock: Stock[]
+  productOptionId: number
+  themeId: number
+  stock: StoreStock[]
 }
 
 export interface StoreConfirm {
