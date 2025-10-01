@@ -22,16 +22,14 @@ function CreateStoreButton() {
   const { name, option, quantities, retail, theme } =
     useOutletContext<CreateStoreContext>()
 
-  const stockPayload = Object.entries(quantities).map(
-    ([productId, quantity]) => ({
-      productId: Number(productId),
-      quantity,
-      retailPrice: retail[Number(productId)],
-    }),
-  )
+  const stockPayload = Object.entries(quantities).map(([id, quantity]) => ({
+    id: Number(id),
+    quantity,
+    retailPrice: retail[Number(id)],
+  }))
   //reminder Object.entries turns object to array of value pairs
-  //we iterate over each to shape object as productId, quantity, retailPrice
-  //example = { productId: 5, quantity: 1, retailPrice: 3.50 }
+  //we iterate over each to shape object as id, quantity, retailPrice
+  //example = { id: 5, quantity: 1, retailPrice: 3.50 }
 
   const storeProfile: StoreProfile = {
     name,

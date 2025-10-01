@@ -62,18 +62,13 @@ export async function getStockById(id: number): Promise<StockOption | null> {
       'image',
     )
 
-  //extra filter to guard against null product ids
-  const confirmedProducts = selectedProducts.filter(
-    (product) => product.id !== null,
-  )
-
   //object to mirror StockOption type
   const result: StockOption = {
     id: selectedStock.id,
     type: selectedStock.type,
     description: selectedStock.description,
     budget: selectedStock.budget,
-    stock: confirmedProducts,
+    stock: selectedProducts,
   }
 
   return result

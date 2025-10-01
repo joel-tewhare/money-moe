@@ -27,7 +27,7 @@ export interface Theme {
 }
 
 interface StoreStock {
-  productId: number
+  id: number
   quantity: number
   retailPrice: number
 }
