@@ -40,12 +40,15 @@ function FinalisePreview() {
   const productIds = Object.keys(quantities).map((id) => Number(id))
   //new learning: Object.keys creates an array from the object keys, saving them as strings
 
-  const previewStock = productIds.map((id) => ({
-    id,
-    name: data.stock[id]?.productName ?? 'Unknown Product', //value ?? fallback check
-    quantity: quantities[id],
-    retailPrice: retail[id],
-  }))
+  const previewStock = productIds.map((id) => {
+    const productData = data.stock.find((product) => product.id === id) //direct id match
+    return {
+      id,
+      name: productData?.productName ?? 'Unknown Product', //value ?? fallback check
+      quantity: quantities[id],
+      retailPrice: retail[id],
+    }
+  })
   //reminder: JS needs normal brackets to wrap curly brackets when creating an object as the return
 
   const totalRetailValue = previewStock.reduce(
@@ -56,7 +59,7 @@ function FinalisePreview() {
 
   return (
     <div>
-      <h2>{'Store Preview'}</h2>
+      <h2>{"Here's a preview of your store:"}</h2>
       <h3>{`Store Type: ${option?.description}`}</h3>
       <p>{'Your stock:'}</p>
       <ul>
@@ -66,8 +69,8 @@ function FinalisePreview() {
           >{`${product.name} x ${product.quantity}, retail: $${product.retailPrice.toFixed(2)} each`}</li>
         ))}
       </ul>
-      <p>{`Your shop is stocked with $${totalRetailValue.toFixed(2)} of goods.`}</p>
-      <h3>{`I can't wait to see how you go with selling ${name}`}</h3>
+      <p>{`Your shop is stocked with $${totalRetailValue.toFixed(2)} of goods. This is your total retail value and is how much you could make if you sell all your products`}</p>
+      <h3>{`I can't wait to see how you go ${name}!`}</h3>
     </div>
   )
 }

@@ -52,8 +52,6 @@ export async function seed(knex) {
       product_option_id: 1,
       product_name: 'Donut',
       cost_price: 2.5,
-      quantity: 5,
-      retail_price: 5.5,
       image: 'donut',
     },
     {
@@ -62,8 +60,6 @@ export async function seed(knex) {
       product_option_id: 1,
       product_name: 'Burger',
       cost_price: 4.5,
-      quantity: 5,
-      retail_price: 10.5,
       image: 'burger',
     },
     {
@@ -72,8 +68,6 @@ export async function seed(knex) {
       product_option_id: 1,
       product_name: 'Fries',
       cost_price: 3.0,
-      quantity: 5,
-      retail_price: 5.5,
       image: 'fries',
     },
     {
@@ -82,8 +76,6 @@ export async function seed(knex) {
       product_option_id: 1,
       product_name: 'Soup',
       cost_price: 2.0,
-      quantity: 5,
-      retail_price: 5.0,
       image: 'soup',
     },
     {
@@ -92,8 +84,6 @@ export async function seed(knex) {
       product_option_id: 1,
       product_name: 'Juice',
       cost_price: 3.0,
-      quantity: 8,
-      retail_price: 5.0,
       image: 'soup',
     },
     {
@@ -102,8 +92,6 @@ export async function seed(knex) {
       product_option_id: 1,
       product_name: 'Coffee',
       cost_price: 2.5,
-      quantity: 8,
-      retail_price: 6.0,
       image: 'coffee',
     },
   ])

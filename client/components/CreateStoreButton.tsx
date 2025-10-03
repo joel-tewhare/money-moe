@@ -65,6 +65,5 @@ function CreateStoreButton() {
 export default CreateStoreButton
 
 //TO DO
-//Refactor may be possible to remove quantity and retail price from current 'products' table - check code
 //stretch: learn how to add a confirmation from user before triggering mutation
 //stretch: confirmation store is created before navigating

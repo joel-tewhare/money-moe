@@ -4,6 +4,7 @@ import {
   Stock,
   StockOption,
   StoreConfirm,
+  StoreStock,
   Theme,
   Type,
 } from '../../models/models.js'
@@ -28,8 +29,6 @@ export async function getAllStock(): Promise<Stock[]> {
     'id',
     'product_name as productName',
     'cost_price as costPrice',
-    'quantity',
-    'retail_price as retailPrice',
     'image',
   )
 
@@ -57,8 +56,6 @@ export async function getStockById(id: number): Promise<StockOption | null> {
       'id',
       'product_name as productName',
       'cost_price as costPrice',
-      'quantity',
-      'retail_price as retailPrice',
       'image',
     )
 
@@ -83,7 +80,7 @@ export async function addNewProfile(
   name: string,
   productOptionId: number,
   themeId: number,
-  stock: Stock[],
+  stock: StoreStock[],
 ): Promise<StoreConfirm> {
   const [storeId] = await connection('stores').insert({
     name,
