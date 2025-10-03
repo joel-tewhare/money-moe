@@ -39,8 +39,6 @@ function FinalisePreview() {
 
   const productIds = Object.keys(quantities).map((id) => Number(id))
   //new learning: Object.keys creates an array from the object keys, saving them as strings
-  const retailPrices = Object.values(retail).map((id) => Number(id))
-  console.log(retailPrices)
 
   const previewStock = productIds.map((id) => ({
     id,
@@ -54,7 +52,6 @@ function FinalisePreview() {
     (sum, product) => sum + product.price * product.quantity,
     0,
   )
-  console.log(totalGoods)
   //logic = stock data array > sum total starting at 0 > reduce each product price x the quantity for each to a single total
 
   return (
