@@ -1,6 +1,6 @@
 import { useNavigate, useOutletContext } from 'react-router'
 import useAddStoreProfile from '../hooks/use-add-store'
-import { StoreConfirm, StoreProfile } from '../../models/models'
+import { StoreProfile } from '../../models/models'
 
 interface CreateStoreContext {
   name: string
