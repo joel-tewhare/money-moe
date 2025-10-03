@@ -1,11 +1,34 @@
+import { useQuery } from '@tanstack/react-query'
+import { useParams } from 'react-router'
+import { getStore } from '../apis/apiClient'
+
 function Pos() {
+  const { id } = useParams()
+
+  const { data, isPending, error } = useQuery({
+    queryKey: ['store', id],
+    queryFn: () => getStore(Number(id)),
+  })
+  console.log(data)
+
+  if (isPending) {
+    return <p>Loading...</p>
+  }
+
+  if (error) {
+    return <p>{error.message}</p>
+  }
+
+  if (!data) {
+    return <p>Store not found</p>
+  }
+
   return (
     <>
       <div className="placeholder-container">
-        <h1>[name]&apos;s store</h1>
+        <h1>{`${data.storeName}'s Store`}</h1>
       </div>
     </>
   )
 }
-
 export default Pos
