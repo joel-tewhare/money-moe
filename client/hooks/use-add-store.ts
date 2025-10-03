@@ -8,10 +8,12 @@ export default function useAddStoreProfile() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async (data: StoreProfile) => {
-      await request.post(`${rootURL}/stores`).send(data)
+      const res = await request.post(`${rootURL}/stores`).send(data)
+      return res.body
     },
     onSuccess: async () => {
       queryClient.invalidateQueries({ queryKey: ['store'] })
     },
   })
 }
+//reminder: await on its own gets value but does nothing with it. Needs a variable and return to hold values

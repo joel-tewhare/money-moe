@@ -1,6 +1,6 @@
 import { useNavigate, useOutletContext } from 'react-router'
 import useAddStoreProfile from '../hooks/use-add-store'
-import { StoreProfile } from '../../models/models'
+import { StoreConfirm, StoreProfile } from '../../models/models'
 
 interface CreateStoreContext {
   name: string
@@ -45,8 +45,8 @@ function CreateStoreButton() {
 
   const handleClick = async () => {
     try {
-      await addStore.mutateAsync(storeProfile)
-      navigate(`/pos`)
+      const res = await addStore.mutateAsync(storeProfile)
+      navigate(`/pos/${res.storeId}`)
     } catch (error) {
       console.log(error)
     }
