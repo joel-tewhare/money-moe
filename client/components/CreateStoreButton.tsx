@@ -31,15 +31,14 @@ function CreateStoreButton() {
   //we iterate over each to shape object as id, quantity, retailPrice
   //example = { id: 5, quantity: 1, retailPrice: 3.50 }
 
+  //new learning: 'payload' - actual data sent or received in a network request
+
   const storeProfile: StoreProfile = {
     name,
     productOptionId: option!.id,
     themeId: theme.id,
     stock: stockPayload,
   }
-  console.log(storeProfile)
-
-  //new learning: 'payload' - actual data sent or received in a network request
 
   const addStore = useAddStoreProfile()
   const navigate = useNavigate()
