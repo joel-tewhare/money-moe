@@ -3,6 +3,7 @@ import FinaliseQR from './FinaliseQR'
 import FinaliseTheme from './FinaliseTheme'
 import moe from '../images/MOE-imageholder.png'
 import CreateStoreButton from './CreateStoreButton'
+import FinalisePreview from './FinalisePreview'
 
 function Finalise() {
   return (
@@ -15,9 +16,12 @@ function Finalise() {
         <h1>You&apos;re nearly there!</h1>
         <div className="placeholder-container-row">
           <FinaliseTheme />
-          <FinaliseQR />
+          <div className="placeholder-container">
+            <FinaliseQR />
+            <FinalisePreview />
+            <CreateStoreButton />
+          </div>
         </div>
-        <CreateStoreButton />
       </div>
     </>
   )

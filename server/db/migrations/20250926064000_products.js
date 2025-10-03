@@ -5,8 +5,6 @@ export async function up(knex) {
     table.integer('product_option_id').references('product_option.id')
     table.string('product_name')
     table.decimal('cost_price', 6, 2)
-    table.integer('quantity')
-    table.decimal('retail_price', 6, 2)
     table.string('image')
   })
 }

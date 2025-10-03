@@ -31,15 +31,14 @@ function CreateStoreButton() {
   //we iterate over each to shape object as id, quantity, retailPrice
   //example = { id: 5, quantity: 1, retailPrice: 3.50 }
 
+  //new learning: 'payload' - actual data sent or received in a network request
+
   const storeProfile: StoreProfile = {
     name,
     productOptionId: option!.id,
     themeId: theme.id,
     stock: stockPayload,
   }
-  console.log(storeProfile)
-
-  //new learning: 'payload' - actual data sent or received in a network request
 
   const addStore = useAddStoreProfile()
   const navigate = useNavigate()
@@ -66,6 +65,5 @@ function CreateStoreButton() {
 export default CreateStoreButton
 
 //TO DO
-//Refactor may be possible to remove quantity and retail price from current 'products' table - check code
 //stretch: learn how to add a confirmation from user before triggering mutation
 //stretch: confirmation store is created before navigating

@@ -15,8 +15,6 @@ export interface Stock {
   id: number
   productName: string
   costPrice: number
-  quantity: number
-  retailPrice: number
   image: string
 }
 
@@ -26,7 +24,7 @@ export interface Theme {
   description: string
 }
 
-interface StoreStock {
+export interface StoreStock {
   id: number
   quantity: number
   retailPrice: number
