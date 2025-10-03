@@ -42,14 +42,14 @@ function FinalisePreview() {
 
   const previewStock = productIds.map((id) => ({
     id,
-    name: data.stock![id].productName,
+    name: data.stock[id]?.productName ?? 'Unknown Product', //value ?? fallback check
     quantity: quantities[id],
-    price: retail[id],
+    retailPrice: retail[id],
   }))
   //reminder: JS needs normal brackets to wrap curly brackets when creating an object as the return
 
-  const totalGoods = previewStock.reduce(
-    (sum, product) => sum + product.price * product.quantity,
+  const totalRetailValue = previewStock.reduce(
+    (sum, product) => sum + product.retailPrice * product.quantity,
     0,
   )
   //logic = stock data array > sum total starting at 0 > reduce each product price x the quantity for each to a single total
@@ -63,11 +63,11 @@ function FinalisePreview() {
         {previewStock.map((product) => (
           <li
             key={product.id}
-          >{`${product.name} x ${product.quantity}, retail: $${product.price.toFixed(2)} each`}</li>
+          >{`${product.name} x ${product.quantity}, retail: $${product.retailPrice.toFixed(2)} each`}</li>
         ))}
       </ul>
-      <p>{`Your shop is stocked with $${totalGoods.toFixed(2)} of goods.`}</p>
-      <p>{`I can't wait to see how you go with selling them ${name}`}</p>
+      <p>{`Your shop is stocked with $${totalRetailValue.toFixed(2)} of goods.`}</p>
+      <h3>{`I can't wait to see how you go with selling ${name}`}</h3>
     </div>
   )
 }
