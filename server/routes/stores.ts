@@ -1,6 +1,5 @@
 import express from 'express'
 import * as db from '../db/connection'
-import { getStoreById } from '../db/connection'
 
 const router = express.Router()
 
@@ -23,20 +22,10 @@ router.post('/', async (req, res, next) => {
 
     const url = `/api/v1/stores/${id}`
     res.setHeader('Location', url)
-    res.status(201).json({ location: url })
+    res.status(201).json({ storeId: id })
   } catch (e) {
     next(e)
   }
-})
-
-router.get('/:id', async (req, res) => {
-  const id = Number(req.params.id)
-  const storeData = await getStoreById(id)
-
-  if (!storeData) {
-    return res.sendStatus(404)
-  }
-  res.json(storeData)
 })
 
 export default router

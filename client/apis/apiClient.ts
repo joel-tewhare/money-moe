@@ -18,6 +18,6 @@ export async function getThemes() {
 }
 
 export async function getStore(id: number) {
-  const res = await request.get(`${rootURL}/stores/${id}`)
+  const res = await request.get(`${rootURL}/pos/${id}`)
   return res.body as StorePos
 }

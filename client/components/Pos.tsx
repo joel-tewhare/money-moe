@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
-import { useParams } from 'react-router'
+import { useParams } from 'react-router-dom'
 import { getStore } from '../apis/apiClient'
 
 function Pos() {
   const { id } = useParams()
 
   const { data, isPending, error } = useQuery({
-    queryKey: ['store', id],
+    queryKey: ['pos', id],
     queryFn: () => getStore(Number(id)),
   })
   console.log(data)

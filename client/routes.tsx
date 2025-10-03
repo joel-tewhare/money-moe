@@ -2,7 +2,7 @@ import {
   createBrowserRouter,
   createRoutesFromElements,
   Route,
-} from 'react-router'
+} from 'react-router-dom'
 
 import App from './components/App'
 import Home from './components/Home'
@@ -21,7 +21,7 @@ const routes = createRoutesFromElements(
     <Route path="stock" element={<Stock />} />
     <Route path="pricing" element={<Pricing />} />
     <Route path="finalise" element={<Finalise />} />
-    <Route path="pos" element={<Pos />} />
+    <Route path="pos/:id" element={<Pos />} />
     <Route path="summary" element={<Summary />} />
     <Route path="qrcode" element={<FinaliseQRPage />} />
   </Route>,

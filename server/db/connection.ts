@@ -107,13 +107,12 @@ export async function addNewProfile(
   return storeConfirm
 }
 
-export async function getStoreById(id: number): Promise<StorePos | null> {
+export async function getStoreById(storeId: number): Promise<StorePos | null> {
   //single out product type
   const storePos = await connection('stores')
-    .join('store_stock', 'stores.id', 'store_id')
     .join('theme', 'theme.id', 'theme_id')
     .join('product_option', 'product_option.id', 'product_option_id')
-    .where({ id })
+    .where({ 'stores.id': storeId })
     .select(
       'stores.id as storeId',
       'stores.name as storeName',
@@ -129,7 +128,7 @@ export async function getStoreById(id: number): Promise<StorePos | null> {
 
   const posProducts = await connection('store_stock')
     .join('products', 'products.id', 'product_id')
-    .where({ 'store_stock.store_id': id })
+    .where({ 'store_stock.store_id': storeId })
     .select(
       'products.id as productId',
       'products.product_name as productName',
