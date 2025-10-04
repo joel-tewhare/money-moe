@@ -132,6 +132,7 @@ export async function getStoreById(storeId: number): Promise<StorePos | null> {
     .select(
       'products.id as productId',
       'products.product_name as productName',
+      'products.image as productImage',
       'store_stock.retail_price as retailPrice',
       'store_stock.quantity as quantity',
     )

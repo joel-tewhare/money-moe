@@ -52,6 +52,7 @@ export interface StorePos {
 export interface PosProducts {
   productId: number
   productName: string
+  productImage: string
   retailPrice: number
   quantity: number
 }
