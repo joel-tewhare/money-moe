@@ -2,6 +2,8 @@ import { PosProduct } from '../../models/models'
 
 interface PosProductsProps {
   stock: PosProduct[]
+  cart: string[]
+  setCart: React.Dispatch<React.SetStateAction<string[]>>
 }
 
 function PosProductMenu({ stock }: PosProductsProps) {
@@ -24,3 +26,6 @@ function PosProductMenu({ stock }: PosProductsProps) {
 }
 
 export default PosProductMenu
+
+//TO DO
+//Continue work on setting state when product button is clicked
