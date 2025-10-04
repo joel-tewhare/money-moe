@@ -46,10 +46,10 @@ export interface StorePos {
   storeName: string
   productOption: string
   themeHex: string
-  stock: PosProducts[]
+  stock: PosProduct[]
 }
 
-export interface PosProducts {
+export interface PosProduct {
   productId: number
   productName: string
   productImage: string
