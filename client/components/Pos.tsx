@@ -3,9 +3,11 @@ import { useParams } from 'react-router-dom'
 import { getStore } from '../apis/apiClient'
 import PosProductMenu from './PosProductMenu'
 import { useState } from 'react'
+import PosCart from './PosCart'
+import { PosProduct } from '../../models/models'
 
 function Pos() {
-  const [cart, setCart] = useState<string[]>([])
+  const [cart, setCart] = useState<PosProduct[]>([])
   const { id } = useParams()
 
   const { data, isPending, error } = useQuery({
@@ -31,6 +33,7 @@ function Pos() {
       <div className="placeholder-container">
         <h1>{`${data.storeName}'s Store`}</h1>
         <PosProductMenu stock={data.stock} cart={cart} setCart={setCart} />
+        <PosCart cart={cart} />
       </div>
     </>
   )

@@ -2,8 +2,8 @@ import { PosProduct } from '../../models/models'
 
 interface PosProductsProps {
   stock: PosProduct[]
-  cart: string[]
-  setCart: React.Dispatch<React.SetStateAction<string[]>>
+  cart: PosProduct[]
+  setCart: React.Dispatch<React.SetStateAction<PosProduct[]>>
 }
 
 function PosProductMenu({ stock, cart, setCart }: PosProductsProps) {
@@ -13,7 +13,7 @@ function PosProductMenu({ stock, cart, setCart }: PosProductsProps) {
         {stock.map((item: PosProduct) => (
           <button
             onClick={() => {
-              setCart([...cart, item.productName])
+              setCart([...cart, item])
             }}
             className="placeholder-button"
             key={item.productId}
