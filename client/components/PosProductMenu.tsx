@@ -6,12 +6,18 @@ interface PosProductsProps {
   setCart: React.Dispatch<React.SetStateAction<string[]>>
 }
 
-function PosProductMenu({ stock }: PosProductsProps) {
+function PosProductMenu({ stock, cart, setCart }: PosProductsProps) {
   return (
     <>
       <div className="placeholder-section-row">
         {stock.map((item: PosProduct) => (
-          <button className="placeholder-button" key={item.productId}>
+          <button
+            onClick={() => {
+              setCart([...cart, item.productName])
+            }}
+            className="placeholder-button"
+            key={item.productId}
+          >
             <img
               className="placeholder-icon"
               src={`/images/${item.productImage}.png`}
@@ -26,6 +32,3 @@ function PosProductMenu({ stock }: PosProductsProps) {
 }
 
 export default PosProductMenu
-
-//TO DO
-//Continue work on setting state when product button is clicked
