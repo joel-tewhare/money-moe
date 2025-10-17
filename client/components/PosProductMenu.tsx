@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { PosProduct } from '../../models/models'
 
 interface PosProductsProps {
@@ -7,13 +8,23 @@ interface PosProductsProps {
 }
 
 function PosProductMenu({ stock, cart, setCart }: PosProductsProps) {
+  const [stockState, setStockState] = useState<PosProduct[]>(stock)
+
   return (
     <>
       <div className="placeholder-section-row">
-        {stock.map((item: PosProduct) => (
+        {stockState.map((item: PosProduct) => (
           <button
+            disabled={item.quantity <= 0}
             onClick={() => {
               setCart([...cart, item])
+              setStockState((prev) =>
+                prev.map((selected) =>
+                  selected.productId === item.productId
+                    ? { ...selected, quantity: selected.quantity - 1 }
+                    : selected,
+                ),
+              )
             }}
             className="placeholder-button"
             key={item.productId}
@@ -24,6 +35,7 @@ function PosProductMenu({ stock, cart, setCart }: PosProductsProps) {
               alt={item.productImage}
             />
             <p>{item.productName}</p>
+            <p>{item.quantity}</p>
           </button>
         ))}
       </div>
@@ -32,3 +44,9 @@ function PosProductMenu({ stock, cart, setCart }: PosProductsProps) {
 }
 
 export default PosProductMenu
+
+//new learning: by turning the 'stock' prop into state (and using it as default state), with any click we can then change certain values (quantity)
+//When using setStockState to update state, we can change a specific value in one of the product objects by creating a new version of it using map()
+// setStockState logic - take the current state (prev) > map and check for a product id that matches the clicked product > if found (?) copy this product object but -1 from the quantity value. If a product is not a match (:) then keep them unchanged
+
+//reminder: disabled can be applied inside button element based on boolean check. This lets us grey the button if quantity is 0 for a product

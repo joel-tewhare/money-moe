@@ -10,7 +10,7 @@ function PosCart({ cart }: PosProductsProps) {
       <div className="placeholder-section-row">
         {cart.map((item: PosProduct) => (
           <div key={item.productId}>
-            <p>{item.productName}</p>
+            <p>{`1 x ${item.productName}`}</p>
           </div>
         ))}
       </div>
