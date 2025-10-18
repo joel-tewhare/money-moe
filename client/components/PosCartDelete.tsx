@@ -36,4 +36,4 @@ function PosCartDelete({ item, setCart, setStockState }: PosProductsProps) {
 
 export default PosCartDelete
 
-//cart logic - with every click of a delete (X) on a product > an updatedCart is created by matching the product id and reducing quantity -1 while keeping the rest of the array the same > the updatedCart is filtered to fully remove any items with a quantity of 0
+//cart logic - with every click of a delete (X) on a product > an updatedCart is created by matching the product id and reducing quantity -1 while keeping the rest of the array the same > the updatedCart is filtered to fully remove any items with a quantity of 0 > setStockState adds +1 back to the quantity on the product menu so it is available to sell again
