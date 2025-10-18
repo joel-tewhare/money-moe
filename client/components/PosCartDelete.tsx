@@ -9,7 +9,9 @@ function PosCartDelete({ item, setCart }: PosProductsProps) {
   const handleClick = () => {
     setCart((prev) => {
       const updatedCart = prev.map((i) =>
-        i.productId === item.productId ? { ...i, quantity: i.quantity - 1 } : i,
+        i.productId === item?.productId
+          ? { ...i, quantity: i.quantity - 1 }
+          : i,
       )
 
       return updatedCart.filter((i) => i.quantity !== 0)
