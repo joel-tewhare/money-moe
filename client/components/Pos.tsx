@@ -33,7 +33,7 @@ function Pos() {
       <div className="placeholder-container">
         <h1>{`${data.storeName}'s Store`}</h1>
         <PosProductMenu stock={data.stock} setCart={setCart} />
-        <PosCart cart={cart} />
+        <PosCart cart={cart} setCart={setCart} />
       </div>
     </>
   )

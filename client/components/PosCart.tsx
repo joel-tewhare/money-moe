@@ -1,10 +1,12 @@
 import { PosProduct } from '../../models/models'
+import PosCartDelete from './PosCartDelete'
 
 interface PosProductsProps {
   cart: PosProduct[]
+  setCart: React.Dispatch<React.SetStateAction<PosProduct[]>>
 }
 
-function PosCart({ cart }: PosProductsProps) {
+function PosCart({ cart, setCart }: PosProductsProps) {
   const totalSpent = cart.reduce((sum, product) => {
     return sum + product.retailPrice * product.quantity
   }, 0)
@@ -17,6 +19,7 @@ function PosCart({ cart }: PosProductsProps) {
           <div key={item.productId}>
             <p>{`${item.quantity} x ${item.productName}`}</p>
             <p>{`$${(item.retailPrice * item.quantity).toFixed(2)}`}</p>
+            <PosCartDelete item={item} setCart={setCart} />
           </div>
         ))}
         <div>
