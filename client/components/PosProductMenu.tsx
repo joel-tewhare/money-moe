@@ -3,11 +3,10 @@ import { PosProduct } from '../../models/models'
 
 interface PosProductsProps {
   stock: PosProduct[]
-  cart: PosProduct[]
   setCart: React.Dispatch<React.SetStateAction<PosProduct[]>>
 }
 
-function PosProductMenu({ stock, cart, setCart }: PosProductsProps) {
+function PosProductMenu({ stock, setCart }: PosProductsProps) {
   const [stockState, setStockState] = useState<PosProduct[]>(stock)
 
   return (
@@ -18,11 +17,11 @@ function PosProductMenu({ stock, cart, setCart }: PosProductsProps) {
             disabled={item.quantity <= 0}
             onClick={() => {
               setCart((prev) => {
-                if ('a check of some kind here') {
+                if (prev.find((i) => i.productId === item.productId)) {
                   return prev.map((i) =>
                     i.productId === item.productId
-                      ? { ...item, quantity: i.quantity + 1 }
-                      : item,
+                      ? { ...i, quantity: i.quantity + 1 }
+                      : i,
                   )
                 } else {
                   return [...prev, { ...item, quantity: 1 }]
