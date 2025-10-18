@@ -1,14 +1,16 @@
-import { useState } from 'react'
 import { PosProduct } from '../../models/models'
 
 interface PosProductsProps {
-  stock: PosProduct[]
   setCart: React.Dispatch<React.SetStateAction<PosProduct[]>>
+  stockState: PosProduct[]
+  setStockState: React.Dispatch<React.SetStateAction<PosProduct[]>>
 }
 
-function PosProductMenu({ stock, setCart }: PosProductsProps) {
-  const [stockState, setStockState] = useState<PosProduct[]>(stock)
-
+function PosProductMenu({
+  setCart,
+  stockState,
+  setStockState,
+}: PosProductsProps) {
   return (
     <>
       <div className="placeholder-section-row">

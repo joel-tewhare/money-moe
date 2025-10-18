@@ -2,12 +2,13 @@ import { useQuery } from '@tanstack/react-query'
 import { useParams } from 'react-router-dom'
 import { getStore } from '../apis/apiClient'
 import PosProductMenu from './PosProductMenu'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import PosCart from './PosCart'
 import { PosProduct } from '../../models/models'
 
 function Pos() {
   const [cart, setCart] = useState<PosProduct[]>([])
+  const [stockState, setStockState] = useState<PosProduct[]>([])
   const { id } = useParams()
 
   const { data, isPending, error } = useQuery({
@@ -15,6 +16,15 @@ function Pos() {
     queryFn: () => getStore(Number(id)),
   })
   console.log(data)
+
+  useEffect(() => {
+    if (!data) return
+    if (!data.stock) return
+
+    setStockState(data.stock)
+  }, [data])
+
+  //new learning: if (!data) and if (!data.stock) is safer guard against 'undefimned' than using if (data?.stock) and communicates intent clearly to not set state until data actually exists
 
   if (isPending) {
     return <p>Loading...</p>
@@ -32,8 +42,12 @@ function Pos() {
     <>
       <div className="placeholder-container">
         <h1>{`${data.storeName}'s Store`}</h1>
-        <PosProductMenu stock={data.stock} setCart={setCart} />
-        <PosCart cart={cart} setCart={setCart} />
+        <PosProductMenu
+          setCart={setCart}
+          stockState={stockState}
+          setStockState={setStockState}
+        />
+        <PosCart cart={cart} setCart={setCart} setStockState={setStockState} />
       </div>
     </>
   )

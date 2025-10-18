@@ -3,9 +3,10 @@ import { PosProduct } from '../../models/models'
 interface PosProductsProps {
   item: PosProduct
   setCart: React.Dispatch<React.SetStateAction<PosProduct[]>>
+  setStockState: React.Dispatch<React.SetStateAction<PosProduct[]>>
 }
 
-function PosCartDelete({ item, setCart }: PosProductsProps) {
+function PosCartDelete({ item, setCart, setStockState }: PosProductsProps) {
   const handleClick = () => {
     setCart((prev) => {
       const updatedCart = prev.map((i) =>
@@ -16,6 +17,14 @@ function PosCartDelete({ item, setCart }: PosProductsProps) {
 
       return updatedCart.filter((i) => i.quantity !== 0)
     })
+
+    setStockState((prev) =>
+      prev.map((selected) =>
+        selected.productId === item.productId
+          ? { ...selected, quantity: selected.quantity + 1 }
+          : selected,
+      ),
+    )
   }
 
   return (
