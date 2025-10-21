@@ -20,3 +20,9 @@ router.post('/', async (req, res, next) => {
 })
 
 export default router
+
+//Create new migration table for sales data
+//addNewSale DB function
+//Refactor checkout logic to clear cart on success
+//Keep updated stock numbers after sale
+//Refactor route response to return sale summary or success note
