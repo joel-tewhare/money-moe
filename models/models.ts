@@ -56,3 +56,8 @@ export interface PosProduct {
   retailPrice: number
   quantity: number
 }
+
+export interface Checkout {
+  storeId: number
+  cart: PosProduct[]
+}
