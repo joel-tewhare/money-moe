@@ -47,7 +47,12 @@ function Pos() {
           stockState={stockState}
           setStockState={setStockState}
         />
-        <PosCart cart={cart} setCart={setCart} setStockState={setStockState} />
+        <PosCart
+          cart={cart}
+          setCart={setCart}
+          setStockState={setStockState}
+          storeId={data.storeId}
+        />
       </div>
     </>
   )
