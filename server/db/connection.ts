@@ -1,6 +1,8 @@
 import knex from 'knex'
 import config from './knexfile.js'
 import {
+  PosProduct,
+  SaleConfirm,
   Stock,
   StockOption,
   StoreConfirm,
@@ -146,6 +148,30 @@ export async function getStoreById(storeId: number): Promise<StorePos | null> {
   }
 
   return finalPos
+}
+
+export async function addNewSale(
+  storeId: number,
+  cart: PosProduct[],
+): Promise<SaleConfirm> {
+  const [saleId] = await connection('sales').insert({
+    store_id: storeId,
+  })
+
+  const saleStock = cart.map((product) => {
+    return {
+      sale_id: saleId,
+      product_id: product.productId,
+      quantity: product.quantity,
+      retail_price: product.retailPrice,
+    }
+  })
+
+  await connection('sale_stock').insert(saleStock)
+
+  const saleConfirm = { status: 'sale completed', storeId, saleId }
+
+  return saleConfirm
 }
 
 export default connection

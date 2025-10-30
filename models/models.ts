@@ -61,3 +61,8 @@ export interface Checkout {
   storeId: number
   cart: PosProduct[]
 }
+
+export interface SaleConfirm {
+  storeId: number
+  saleId: number
+}
