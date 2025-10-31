@@ -3,10 +3,11 @@ import useAddSale from '../hooks/use-add-sale'
 
 interface CartProps {
   cart: PosProduct[]
+  setCart: React.Dispatch<React.SetStateAction<PosProduct[]>>
   storeId: number
 }
 
-function PosCheckoutButton({ cart, storeId }: CartProps) {
+function PosCheckoutButton({ cart, setCart, storeId }: CartProps) {
   const checkoutPayload: Checkout = {
     storeId,
     cart,
@@ -17,6 +18,7 @@ function PosCheckoutButton({ cart, storeId }: CartProps) {
   const handleClick = async () => {
     try {
       await addSale.mutateAsync(checkoutPayload)
+      setCart([])
     } catch (error) {
       console.log(error)
     }

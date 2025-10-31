@@ -1,7 +1,7 @@
 export async function up(knex) {
   return knex.schema.createTable('sales', (table) => {
     table.increments('id')
-    table.string('name').notNullable()
+    table.integer('store_id').references('stores.id').notNullable()
   })
 }
 
