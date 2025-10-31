@@ -21,21 +21,23 @@ function App() {
   }>({ id: 3, hex: '#C8E6C9', description: 'mint green' })
 
   return (
-    <div style={{ backgroundColor: theme.hex }}>
-      <Outlet
-        context={{
-          name,
-          setName,
-          option,
-          setOption,
-          quantities,
-          setQuantity,
-          retail,
-          setRetail,
-          theme,
-          setTheme,
-        }}
-      />
+    <div className="app-wrapper">
+      <div className="app-container" style={{ backgroundColor: theme.hex }}>
+        <Outlet
+          context={{
+            name,
+            setName,
+            option,
+            setOption,
+            quantities,
+            setQuantity,
+            retail,
+            setRetail,
+            theme,
+            setTheme,
+          }}
+        />
+      </div>
     </div>
   )
 }
