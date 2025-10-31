@@ -37,8 +37,7 @@ function StockInfo({ stockName }: StockInfoProps) {
       <main className="section-info-slide-0">
         <p>{infoSlides[currentSlide]}</p>
       </main>
-      <p>{`${currentSlide + 1} / ${infoSlides.length}`}</p>
-      <div>
+      <div className="button-row">
         <button onClick={handlePrev}>{'<'}</button>
         <button onClick={handleNext}>{'>'}</button>
       </div>

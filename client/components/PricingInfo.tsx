@@ -40,7 +40,6 @@ function PriceInfo() {
         <p>{infoSlides[currentSlide]}</p>
       </main>
       <div className="button-row">
-        <p>{`${currentSlide + 1} / ${infoSlides.length}`}</p>
         <button onClick={handlePrev}>{'<'}</button>
         <button onClick={handleNext}>{'>'}</button>
       </div>

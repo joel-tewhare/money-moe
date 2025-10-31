@@ -23,10 +23,10 @@ function Type() {
           <h2>What kind of products do you want to sell?</h2>
           <TypeOptions />
         </main>
-      </div>
-      <div className="back-next-row">
-        <div className="nav-button">
-          <Link to={'/type'}>{'< BACK'}</Link>
+        <div className="back-next-row">
+          <div className="nav-button">
+            <Link to={'/type'}>{'< BACK'}</Link>
+          </div>
         </div>
       </div>
     </>
