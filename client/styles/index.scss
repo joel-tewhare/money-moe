@@ -5,6 +5,11 @@ body {
   font-family: 'boogaloo', sans-serif;
 }
 
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
 .app-wrapper {
   display: flex;
   justify-content: center;
@@ -19,7 +24,7 @@ body {
   overflow: hidden;
 }
 
-.home-container {
+.page-container {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -36,6 +41,11 @@ body {
 .label{
   margin: 15px;
   font-size: x-large;
+}
+
+.options {
+  margin-top: 35px;
+  font-size: large;
 }
 
 .action-button {
@@ -58,7 +68,14 @@ body {
   color: black;
 }
 
-.placeholder-container-row {
+.back-button {
+text-align: left;
+font-size: large;
+margin-top: 65px;
+margin-left: 65px;
+}
+
+.container-row {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -102,7 +119,13 @@ body {
   height: 130px
 }
 
-.placeholder-button {
+.moe-small {
+  width: 90px;
+  height: 90px;
+  margin-right: 20px;
+}
+
+.type-button {
   border: none;
   background: none;
   width: 180px;
@@ -136,7 +159,7 @@ body {
   gap: 0.5rem;
 }
 
-.placeholder-icon {
-  width: 150px;
-  height: 150px;
+.type-icon {
+  width: 130px;
+  height: 130px;
 }

@@ -29,7 +29,7 @@ function Home() {
 
   return (
     <>
-      <div className="home-container">
+      <div className="page-container">
         <header>
           <img className="moe" src={moe} alt={'moe placeholder'}></img>
           <h1>Hey there, I&apos;m MOE!</h1>
