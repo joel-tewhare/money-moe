@@ -32,7 +32,7 @@ function PosCart({ cart, setCart, setStockState, storeId }: PosProductsProps) {
         <div>
           <p>{`$${totalSpent.toFixed(2)}`}</p>
         </div>
-        <PosCheckoutButton storeId={storeId} cart={cart} />
+        <PosCheckoutButton storeId={storeId} cart={cart} setCart={setCart} />
       </div>
     </>
   )
