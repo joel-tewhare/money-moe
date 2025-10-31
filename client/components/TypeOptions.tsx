@@ -54,7 +54,7 @@ function TypeOptions() {
             <img
               className="type-icon"
               src={`/images/${option.type}-imageholder.png`}
-              alt={option.type}
+              alt={`${option.type} option`}
             />
             <p className="action-button">{option.description}</p>
           </button>
