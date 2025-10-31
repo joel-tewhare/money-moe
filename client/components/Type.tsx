@@ -11,7 +11,7 @@ function Type() {
 
   return (
     <>
-      <div className="page-container">
+      <div className="page-container-0">
         <header>
           <div className="container-row">
             <img className="moe-small" src={moe} alt={'moe placeholder'}></img>
@@ -24,9 +24,11 @@ function Type() {
           <TypeOptions />
         </main>
       </div>
-      <nav className="back-button">
-        <Link to={'/'}>{'< BACK'}</Link>
-      </nav>
+      <div className="back-next-row">
+        <div className="nav-button">
+          <Link to={'/type'}>{'< BACK'}</Link>
+        </div>
+      </div>
     </>
   )
 }

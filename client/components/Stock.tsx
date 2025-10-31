@@ -49,20 +49,24 @@ function Stock() {
 
   return (
     <>
-      <div>
-        <Link to={'/type'}>{'< BACK'}</Link>
-      </div>
-      <div>
-        <Link to={'/pricing'}>{'Next >'}</Link>
-      </div>
-      <div className="placeholder-container-row">
-        <div>
-          <StockInfo stockName={data.description} />
+      <div className="page-container-1">
+        <div className="container-row">
+          <div className="info-container-0">
+            <StockInfo stockName={data.description} />
+          </div>
+          <div className="info-container-1">
+            <h2>{`You have a budget of $${data.budget}`}</h2>
+            <h2>{`TOTAL SPENT: $${totalSpent.toFixed(2)}`}</h2>
+            <StockProducts totalSpent={totalSpent} stock={data.stock} />
+          </div>
         </div>
-        <div className="placeholder-container">
-          <h2>{`You have a budget of $${data.budget}`}</h2>
-          <StockProducts totalSpent={totalSpent} stock={data.stock} />
-          <h2>{`TOTAL SPENT: $${totalSpent.toFixed(2)}`}</h2>
+        <div className="back-next-row">
+          <div className="nav-button">
+            <Link to={'/type'}>{'< BACK'}</Link>
+          </div>
+          <div className="nav-button">
+            <Link to={'/pricing'}>{'NEXT >'}</Link>
+          </div>
         </div>
       </div>
     </>

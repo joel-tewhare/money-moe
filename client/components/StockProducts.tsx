@@ -13,7 +13,7 @@ function StockProducts({ totalSpent, stock }: StockProductsProps) {
         {stock.map((item: Stock) => (
           <div key={item.id}>
             <img
-              className="placeholder-icon"
+              className="stock-icon"
               src={`/images/${item.image}.png`}
               alt={item.image}
             />

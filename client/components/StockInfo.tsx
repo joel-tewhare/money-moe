@@ -1,21 +1,16 @@
-import { useOutletContext } from 'react-router'
 import moe from '../images/MOE-imageholder.png'
-
-interface NameContext {
-  name: string
-}
 
 interface StockInfoProps {
   stockName: string
 }
 
 function StockInfo({ stockName }: StockInfoProps) {
-  const { name } = useOutletContext<NameContext>()
   return (
     <div className="placeholder-section-info">
-      <img className="moe" src={moe} alt={'moe'}></img>
-      <h3>{`Wow ${name},`}</h3>
-      <p>{`You've decided to sell ${stockName} - that's awesome!`}</p>
+      <header>
+        <img className="moe-small" src={moe} alt={'moe'}></img>
+        <h3>{`You've decided to sell ${stockName} - that's awesome!`}</h3>
+      </header>
       <p>
         {
           'The fun part about owning your own store is that you get to choose what you want to have in it.'
