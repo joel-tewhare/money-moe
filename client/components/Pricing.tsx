@@ -56,10 +56,10 @@ function Pricing() {
         </div>
         <div className="back-next-row">
           <div className="nav-button">
-            <Link to={'/type'}>{'< BACK'}</Link>
+            <Link to={'/stock'}>{'< BACK'}</Link>
           </div>
           <div className="nav-button">
-            <Link to={'/pricing'}>{'NEXT >'}</Link>
+            <Link to={'/finalise'}>{'NEXT >'}</Link>
           </div>
         </div>
       </div>
