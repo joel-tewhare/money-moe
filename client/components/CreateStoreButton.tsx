@@ -45,8 +45,9 @@ function CreateStoreButton() {
 
   const handleClick = async () => {
     try {
-      await addStore.mutateAsync(storeProfile)
-      navigate(`/pos`)
+      const res = await addStore.mutateAsync(storeProfile)
+      const storeId = res.storeId
+      navigate(`/pos/${storeId}`)
     } catch (error) {
       console.log(error)
     }

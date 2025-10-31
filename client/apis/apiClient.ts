@@ -1,5 +1,5 @@
 import request from 'superagent'
-import { StockOption, Theme, Type } from '../../models/models'
+import { StockOption, StorePos, Theme, Type } from '../../models/models'
 const rootURL = new URL(`/api/v1`, document.baseURI)
 
 export async function getTypes() {
@@ -15,4 +15,9 @@ export async function getStock(id: number) {
 export async function getThemes() {
   const res = await request.get(`${rootURL}/themes`)
   return res.body as Theme[]
+}
+
+export async function getStore(id: number) {
+  const res = await request.get(`${rootURL}/pos/${id}`)
+  return res.body as StorePos
 }

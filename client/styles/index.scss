@@ -1,16 +1,61 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100;400;700&display=swap');
+// @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100;400;700&display=swap');
 
 html, 
 body {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'boogaloo', sans-serif;
 }
 
-.placeholder-container {
+.app-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.app-container {
+  width: 1024px;
+  height: 768px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.home-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-height: 100vh;
   justify-content: center;
+  margin-top: 130px;
+  text-align: center;
+}
+
+.home-header-2 {
+  width: 600px;
+  text-align: center;
+}
+
+.label{
+  margin: 15px;
+  font-size: x-large;
+}
+
+.action-button {
+  padding: 10px 10px;
+  margin: 12px;
+  font-size: large;
+  font-family: 'boogaloo', 'sans-serif';
+  background-color: white;
+  color: black;
+  border: 3px solid black;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.form {
+  padding: 6px 10px;
+  font-size: large;
+  font-family: 'boogaloo', 'sans-serif';
+  background-color: white;
+  color: black;
 }
 
 .placeholder-container-row {
@@ -53,8 +98,8 @@ body {
 }
 
 .moe {
-  width: 100px;
-  height: 100px
+  width: 130px;
+  height: 130px
 }
 
 .placeholder-button {

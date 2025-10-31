@@ -40,3 +40,29 @@ export interface StoreProfile {
 export interface StoreConfirm {
   storeId: number
 }
+
+export interface StorePos {
+  storeId: number
+  storeName: string
+  productOption: string
+  themeHex: string
+  stock: PosProduct[]
+}
+
+export interface PosProduct {
+  productId: number
+  productName: string
+  productImage: string
+  retailPrice: number
+  quantity: number
+}
+
+export interface Checkout {
+  storeId: number
+  cart: PosProduct[]
+}
+
+export interface SaleConfirm {
+  storeId: number
+  saleId: number
+}

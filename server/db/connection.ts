@@ -1,9 +1,12 @@
 import knex from 'knex'
 import config from './knexfile.js'
 import {
+  PosProduct,
+  SaleConfirm,
   Stock,
   StockOption,
   StoreConfirm,
+  StorePos,
   StoreStock,
   Theme,
   Type,
@@ -104,6 +107,71 @@ export async function addNewProfile(
   const storeConfirm = { storeId }
 
   return storeConfirm
+}
+
+export async function getStoreById(storeId: number): Promise<StorePos | null> {
+  //single out product type
+  const storePos = await connection('stores')
+    .join('theme', 'theme.id', 'theme_id')
+    .join('product_option', 'product_option.id', 'product_option_id')
+    .where({ 'stores.id': storeId })
+    .select(
+      'stores.id as storeId',
+      'stores.name as storeName',
+      'product_option.description as productOption',
+      'theme.hex as themeHex',
+    )
+    .first()
+
+  //check to control errors
+  if (!storePos) {
+    return null
+  }
+
+  const posProducts = await connection('store_stock')
+    .join('products', 'products.id', 'product_id')
+    .where({ 'store_stock.store_id': storeId })
+    .select(
+      'products.id as productId',
+      'products.product_name as productName',
+      'products.image as productImage',
+      'store_stock.retail_price as retailPrice',
+      'store_stock.quantity as quantity',
+    )
+
+  const finalPos: StorePos = {
+    storeId: storePos.storeId,
+    storeName: storePos.storeName,
+    productOption: storePos.productOption,
+    themeHex: storePos.themeHex,
+    stock: posProducts,
+  }
+
+  return finalPos
+}
+
+export async function addNewSale(
+  storeId: number,
+  cart: PosProduct[],
+): Promise<SaleConfirm> {
+  const [saleId] = await connection('sales').insert({
+    store_id: storeId,
+  })
+
+  const saleStock = cart.map((product) => {
+    return {
+      sale_id: saleId,
+      product_id: product.productId,
+      quantity: product.quantity,
+      retail_price: product.retailPrice,
+    }
+  })
+
+  await connection('sale_stock').insert(saleStock)
+
+  const saleConfirm = { status: 'sale completed', storeId, saleId }
+
+  return saleConfirm
 }
 
 export default connection

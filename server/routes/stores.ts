@@ -22,7 +22,7 @@ router.post('/', async (req, res, next) => {
 
     const url = `/api/v1/stores/${id}`
     res.setHeader('Location', url)
-    res.status(201).json({ location: url })
+    res.status(201).json({ storeId: id })
   } catch (e) {
     next(e)
   }

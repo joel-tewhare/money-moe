@@ -29,17 +29,35 @@ function Home() {
 
   return (
     <>
-      <div className="placeholder-container">
-        <img className="moe" src={moe} alt={'moe placeholder'}></img>
-        <h3>Hi, I&apos;m MOE! [intro sentence]</h3>
+      <div className="home-container">
+        <header>
+          <img className="moe" src={moe} alt={'moe placeholder'}></img>
+          <h1>Hey there, I&apos;m MOE!</h1>
+        </header>
+        <main>
+          <h2 className="home-header-2">
+            I&apos;m here to teach you about buying and selling.
+          </h2>
+          <h2 className="home-header-2">
+            You&apos;ll get to build your own store, learn how money works and
+            I&apos;ll teach you some cool money skills along the way!
+          </h2>
+        </main>
+        <label className="label" htmlFor="create-store">
+          Let&apos;s get started:
+        </label>
         <form onSubmit={handleSubmit}>
           <input
+            className="form"
+            id="create-store"
             onChange={handleChange}
             type="text"
-            placeholder="Your Name"
+            placeholder="Enter your name"
             value={name}
           />
-          <button disabled={!name.trim()}>{'Open New Store'}</button>
+          <button className="action-button" disabled={!name.trim()}>
+            {'Open New Store'}
+          </button>
         </form>
       </div>
     </>
