@@ -39,20 +39,28 @@ function Pricing() {
 
   return (
     <>
-      <div>
-        <Link to={'/stock'}>{'< BACK'}</Link>
-      </div>
-      <div>
-        <Link to={'/finalise'}>{'Next >'}</Link>
-      </div>
-      <div className="placeholder-container-row">
-        <div>
-          <PricingInfo />
-          <PricingMarkup stock={data.stock} retail={retail} />
+      <div className="page-container-1">
+        <div className="container-row">
+          <div>
+            <div className="info-container-2">
+              <PricingInfo />
+            </div>
+            <div className="info-container-3">
+              <PricingMarkup stock={data.stock} retail={retail} />
+            </div>
+          </div>
+          <div className="info-container-1">
+            <h1>Name Your Price</h1>
+            <PricingProducts stock={data.stock} />
+          </div>
         </div>
-        <div className="placeholder-container">
-          <h2>{`Name your price`}</h2>
-          <PricingProducts stock={data.stock} />
+        <div className="back-next-row">
+          <div className="nav-button">
+            <Link to={'/type'}>{'< BACK'}</Link>
+          </div>
+          <div className="nav-button">
+            <Link to={'/pricing'}>{'NEXT >'}</Link>
+          </div>
         </div>
       </div>
     </>

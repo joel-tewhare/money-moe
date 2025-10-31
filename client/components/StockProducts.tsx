@@ -9,16 +9,16 @@ interface StockProductsProps {
 function StockProducts({ totalSpent, stock }: StockProductsProps) {
   return (
     <>
-      <div className="placeholder-section-row">
+      <div className="section-row">
         {stock.map((item: Stock) => (
           <div key={item.id}>
             <img
               className="stock-icon"
               src={`/images/${item.image}.png`}
-              alt={item.image}
+              alt={`${item.image} product`}
             />
             <p>{item.productName}</p>
-            <div className="placeholder-button-row">
+            <div className="button-row">
               <p>{`$${item.costPrice.toFixed(2)}`}</p>
               <StockQuantity
                 totalSpent={totalSpent}

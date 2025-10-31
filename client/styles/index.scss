@@ -68,6 +68,45 @@ a {
   margin-top: 60px;
 }
 
+.info-container-2 {
+  width: 400px;
+  height: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-top: 10px;
+  border-radius: 20px;
+  border-color: black;
+  background-color: white;
+}
+
+.info-container-2 h1, h2, p {
+  line-height: 1.2;
+  margin: 0;
+}
+
+.info-container-3{
+  width: 400px;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-top: 15px;
+  border-radius: 20px;
+  border-color: black;
+  background-color: black;
+  color: white;
+}
+
+.info-container-3 h1, h2, p {
+  line-height: 1.4;
+  margin: 0;
+}
+
 .home-header-2 {
   width: 600px;
   text-align: center;
@@ -92,6 +131,17 @@ a {
   color: black;
   border: 3px solid black;
   cursor: pointer;
+  border-radius: 6px;
+}
+
+.quantity-highlight {
+  padding: 5px 5px;
+  margin: 12px;
+  font-size: small;
+  font-family: 'boogaloo', 'sans-serif';
+  background-color: white;
+  color: black;
+  border: 2px solid black;
   border-radius: 6px;
 }
 
@@ -126,15 +176,43 @@ margin-right: 65px;
   margin-left: 35px;
 }
 
-.placeholder-section-info {
+.section-info {
   display: flex;
   flex-direction: column;
-  width: 400px;
+  width: 380px;
   align-items: center;
-  min-height: 100vh;
   justify-content: center;
-  margin: 3rem;
-  font-size: 14px;
+  margin-top: 30px;
+  margin-bottom: 20px;
+  font-size: 20px;
+}
+
+.section-info-small {
+  display: flex;
+  flex-direction: column;
+  width: 280px;
+  height: 300px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 30px;
+  margin-bottom: 20px;
+  font-size: 20px;
+}
+
+.section-info-slide-0 {
+  height: 180px;
+  width: 350px;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.section-info-slide-1 {
+  height: 140px;
+  width: 350px;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
 }
 
 .placeholder-section-info-2 {
@@ -147,7 +225,7 @@ margin-right: 65px;
   font-size: 14px;
 }
 
-.placeholder-section-row {
+.section-row {
   max-width: 500px;
   display: flex;
   flex-direction: row;
@@ -156,6 +234,10 @@ margin-right: 65px;
   justify-content: center;
   gap: 0.5rem 1.5rem;
   margin: 1rem;
+}
+
+.section-text-0 {
+  line-height: 1;
 }
 
 .moe {
@@ -189,7 +271,7 @@ margin-right: 65px;
   margin: 1rem
 }
 
-.placeholder-button-row {
+.button-row {
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -197,7 +279,7 @@ margin-right: 65px;
   align-items: center;
 }
 
-.placeholder-button-row-2 {
+.button-row-2 {
   height: 25px;
   display: flex;
   flex-direction: row;

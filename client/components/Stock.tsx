@@ -55,7 +55,7 @@ function Stock() {
             <StockInfo stockName={data.description} />
           </div>
           <div className="info-container-1">
-            <h2>{`You have a budget of $${data.budget}`}</h2>
+            <h1>{`You have a budget of $${data.budget}`}</h1>
             <h2>{`TOTAL SPENT: $${totalSpent.toFixed(2)}`}</h2>
             <StockProducts totalSpent={totalSpent} stock={data.stock} />
           </div>

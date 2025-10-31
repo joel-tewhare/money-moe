@@ -20,7 +20,7 @@ function PricingRetail({ id, price }: StockQuantityProps) {
   //quantities state is an OBJECT by type. This variable gives a quantity NUMBER for each product, to use between the arrows in the return
 
   return (
-    <div className="placeholder-button-row-2">
+    <div className="button-row-2">
       <button
         onClick={() => {
           if (current > price) {

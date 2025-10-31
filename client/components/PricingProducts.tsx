@@ -18,20 +18,20 @@ function PricingProducts({ stock }: PricingProductsProps) {
 
   return (
     <>
-      <div className="placeholder-section-row">
+      <div className="section-row">
         {stockFiltered.map((item: Stock) => (
           <div key={item.id}>
             <img
-              className="placeholder-icon"
+              className="stock-icon"
               src={`/images/${item.image}.png`}
               alt={item.image}
             />
-            <p>{`${item.productName} (Cost: $${item.costPrice.toFixed(2)})`}</p>
-            <p>{`Quantity: ${quantities[item.id]}`}</p>
-            <div className="placeholder-button-row">
-              <p>{'Retail Price:'}</p>
-              <PricingRetail id={item.id} price={item.costPrice} />
+            <div className="section-text-0">
+              <p>{`${item.productName} (Cost: $${item.costPrice.toFixed(2)})`}</p>
+              <p className="quantity-highlight">{`Quantity: ${quantities[item.id]}`}</p>
             </div>
+            <p>{'Retail Price:'}</p>
+            <PricingRetail id={item.id} price={item.costPrice} />
           </div>
         ))}
       </div>
