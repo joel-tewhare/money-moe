@@ -44,7 +44,7 @@ function PosProductMenu({
               <img
                 className="pos-icon"
                 src={`/images/${item.productImage}.png`}
-                alt={item.productImage}
+                alt={''}
               />
               <p>{item.productName}</p>
               <p>{`Qty: ${item.quantity}`}</p>

@@ -33,7 +33,7 @@ function PosInfo() {
         </div>
         <div className="info-container-4">
           <header>
-            <h3>{"Let's make some sales!"}</h3>
+            <h2>{"Let's make some sales!"}</h2>
           </header>
           <main className="section-info-slide-1">
             <p>{infoSlides[currentSlide]}</p>
