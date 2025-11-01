@@ -5,6 +5,7 @@ import PosProductMenu from './PosProductMenu'
 import { useEffect, useState } from 'react'
 import PosCart from './PosCart'
 import { PosProduct } from '../../models/models'
+import PosInfo from './PosInfo'
 
 function Pos() {
   const [cart, setCart] = useState<PosProduct[]>([])
@@ -43,11 +44,14 @@ function Pos() {
       <div className="page-container-1">
         <h1>{`${data.storeName}'s Store`}</h1>
         <div className="pos-row">
-          <PosProductMenu
-            setCart={setCart}
-            stockState={stockState}
-            setStockState={setStockState}
-          />
+          <div>
+            <PosProductMenu
+              setCart={setCart}
+              stockState={stockState}
+              setStockState={setStockState}
+            />
+            <PosInfo />
+          </div>
           <PosCart
             cart={cart}
             setCart={setCart}
