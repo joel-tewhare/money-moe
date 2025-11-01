@@ -24,7 +24,7 @@ function PricingProducts({ stock }: PricingProductsProps) {
             <img
               className="stock-icon"
               src={`/images/${item.image}.png`}
-              alt={item.image}
+              alt={''}
             />
             <div className="section-text-0">
               <p>{`${item.productName} (Cost: $${item.costPrice.toFixed(2)})`}</p>

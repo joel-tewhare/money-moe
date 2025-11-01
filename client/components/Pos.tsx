@@ -40,19 +40,21 @@ function Pos() {
 
   return (
     <>
-      <div className="placeholder-container">
+      <div className="page-container-1">
         <h1>{`${data.storeName}'s Store`}</h1>
-        <PosProductMenu
-          setCart={setCart}
-          stockState={stockState}
-          setStockState={setStockState}
-        />
-        <PosCart
-          cart={cart}
-          setCart={setCart}
-          setStockState={setStockState}
-          storeId={data.storeId}
-        />
+        <div className="pos-row">
+          <PosProductMenu
+            setCart={setCart}
+            stockState={stockState}
+            setStockState={setStockState}
+          />
+          <PosCart
+            cart={cart}
+            setCart={setCart}
+            setStockState={setStockState}
+            storeId={data.storeId}
+          />
+        </div>
       </div>
     </>
   )

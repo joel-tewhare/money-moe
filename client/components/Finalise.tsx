@@ -8,19 +8,23 @@ import FinalisePreview from './FinalisePreview'
 function Finalise() {
   return (
     <>
-      <div>
-        <Link to={'/pricing'}>{'< BACK'}</Link>
-      </div>
-      <div className="placeholder-container">
-        <img className="moe" src={moe} alt={'moe'}></img>
-        <h1>You&apos;re nearly there!</h1>
-        <div className="placeholder-container-row">
-          <FinaliseTheme />
-          <div className="placeholder-container">
+      <div className="page-container-2">
+        <div className="container-row">
+          <div className="finalise-container">
+            <header>
+              <img className="moe-small" src={moe} alt={'moe'}></img>
+              <h1>You&apos;re nearly there!</h1>
+            </header>
+            <FinaliseTheme />
             <FinaliseQR />
+          </div>
+          <div className="preview-container">
             <FinalisePreview />
             <CreateStoreButton />
           </div>
+        </div>
+        <div>
+          <Link to={'/pricing'}>{'< BACK'}</Link>
         </div>
       </div>
     </>

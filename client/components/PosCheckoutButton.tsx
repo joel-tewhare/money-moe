@@ -32,7 +32,11 @@ function PosCheckoutButton({ cart, setCart, storeId }: CartProps) {
     return <p>Could not checkout sale</p>
   }
 
-  return <button onClick={handleClick}>CHECKOUT SALE</button>
+  return (
+    <button className="action-button-black" onClick={handleClick}>
+      CHECKOUT SALE
+    </button>
+  )
 }
 
 export default PosCheckoutButton

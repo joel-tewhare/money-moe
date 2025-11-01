@@ -13,42 +13,44 @@ function PosProductMenu({
 }: PosProductsProps) {
   return (
     <>
-      <div className="placeholder-section-row">
-        {stockState.map((item: PosProduct) => (
-          <button
-            disabled={item.quantity <= 0}
-            onClick={() => {
-              setCart((prev) => {
-                if (prev.find((i) => i.productId === item.productId)) {
-                  return prev.map((i) =>
-                    i.productId === item.productId
-                      ? { ...i, quantity: i.quantity + 1 }
-                      : i,
-                  )
-                } else {
-                  return [...prev, { ...item, quantity: 1 }]
-                }
-              })
-              setStockState((prev) =>
-                prev.map((selected) =>
-                  selected.productId === item.productId
-                    ? { ...selected, quantity: selected.quantity - 1 }
-                    : selected,
-                ),
-              )
-            }}
-            className="placeholder-button"
-            key={item.productId}
-          >
-            <img
-              className="placeholder-icon"
-              src={`/images/${item.productImage}.png`}
-              alt={item.productImage}
-            />
-            <p>{item.productName}</p>
-            <p>{item.quantity}</p>
-          </button>
-        ))}
+      <div className="pos-container-1">
+        <div className="section-row">
+          {stockState.map((item: PosProduct) => (
+            <button
+              disabled={item.quantity <= 0}
+              onClick={() => {
+                setCart((prev) => {
+                  if (prev.find((i) => i.productId === item.productId)) {
+                    return prev.map((i) =>
+                      i.productId === item.productId
+                        ? { ...i, quantity: i.quantity + 1 }
+                        : i,
+                    )
+                  } else {
+                    return [...prev, { ...item, quantity: 1 }]
+                  }
+                })
+                setStockState((prev) =>
+                  prev.map((selected) =>
+                    selected.productId === item.productId
+                      ? { ...selected, quantity: selected.quantity - 1 }
+                      : selected,
+                  ),
+                )
+              }}
+              className="button-pos"
+              key={item.productId}
+            >
+              <img
+                className="pos-icon"
+                src={`/images/${item.productImage}.png`}
+                alt={item.productImage}
+              />
+              <p>{item.productName}</p>
+              <p>{`Qty: ${item.quantity}`}</p>
+            </button>
+          ))}
+        </div>
       </div>
     </>
   )

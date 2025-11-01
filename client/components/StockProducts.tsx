@@ -15,7 +15,7 @@ function StockProducts({ totalSpent, stock }: StockProductsProps) {
             <img
               className="stock-icon"
               src={`/images/${item.image}.png`}
-              alt={`${item.image} product`}
+              alt={''} //made empty to satisfy WAVE, image name shows next to image for user
             />
             <p>{item.productName}</p>
             <div className="button-row">
