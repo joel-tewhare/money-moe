@@ -37,10 +37,10 @@ function TypeOptions() {
 
   return (
     <>
-      <div className="placeholder-container-row">
+      <div className="container-row">
         {data.map((option: Type) => (
           <button
-            className="placeholder-button"
+            className="type-button"
             onClick={() => {
               setOption({
                 id: option.id,
@@ -52,11 +52,11 @@ function TypeOptions() {
             key={option.id}
           >
             <img
-              className="placeholder-icon"
+              className="type-icon"
               src={`/images/${option.type}-imageholder.png`}
-              alt={option.type}
+              alt={`${option.type} option`}
             />
-            <p>{option.description}</p>
+            <p className="action-button">{option.description}</p>
           </button>
         ))}
       </div>

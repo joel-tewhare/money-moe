@@ -61,7 +61,11 @@ function CreateStoreButton() {
     return <p>Could not create store</p>
   }
 
-  return <button onClick={handleClick}>Create Store</button>
+  return (
+    <button className="action-button-black" onClick={handleClick}>
+      Create Store
+    </button>
+  )
 }
 export default CreateStoreButton
 

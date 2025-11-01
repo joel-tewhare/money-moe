@@ -41,7 +41,7 @@ function FinaliseTheme() {
         <button
           key={theme.id}
           title={theme.description}
-          className="placeholder-button-theme"
+          className="button-theme"
           style={{ backgroundColor: theme.hex }}
           onClick={() => {
             setTheme({

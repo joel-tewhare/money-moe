@@ -1,9 +1,6 @@
-//use props to bring in name state to personalise greeting
-//create separate component that displays options
-//create back button that returns to home ('/')
-
 import { Link, useOutletContext } from 'react-router'
 import TypeOptions from './TypeOptions'
+import moe from '../images/MOE-imageholder.png'
 
 interface NameContext {
   name: string
@@ -14,14 +11,23 @@ function Type() {
 
   return (
     <>
-      <div className="placeholder-container">
-        <div>
-          <Link to={'/'}>{'< BACK'}</Link>
+      <div className="page-container-0">
+        <header>
+          <div className="container-row">
+            <img className="moe-small" src={moe} alt={'moe placeholder'}></img>
+            <h1>{`Hi ${name}`}</h1>
+          </div>
+          <h1>Let&apos;s set up your store!</h1>
+        </header>
+        <main className="options">
+          <h2>What kind of products do you want to sell?</h2>
+          <TypeOptions />
+        </main>
+        <div className="back-next-row">
+          <div className="nav-button">
+            <Link to={'/type'}>{'< BACK'}</Link>
+          </div>
         </div>
-        <h1>{`Hi ${name}`}</h1>
-        <h2>Let&apos;s set up your stall!</h2>
-        <h3>What kind of products do you want to sell?</h3>
-        <TypeOptions />
       </div>
     </>
   )

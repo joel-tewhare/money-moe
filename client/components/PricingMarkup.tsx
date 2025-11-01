@@ -18,11 +18,11 @@ function PricingMarkup({ stock, retail }: PricingMarkupProps) {
 
   return (
     <>
-      <div className="placeholder-section-row">
-        <h2>{`MARKUP CHECK`}</h2>
+      <div className="section-row">
+        <h2>{`MARKUP CALCULATOR`}</h2>
         <h3>{`How much markup are you adding to your products?`}</h3>
         {stockFiltered.map((item: Stock) => (
-          <div className="placeholder-button-row" key={item.id}>
+          <div className="button-row" key={item.id}>
             <p>{item.productName}</p>
             <p>
               {`${(
