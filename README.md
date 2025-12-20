@@ -1,34 +1,38 @@
-# Boilerplate: Fullstack with Sass
+# Money Moe
+An educational app for kids to learn about buying and selling. Guided by Moe, users set up their own store to sell goods while learning important financial and business concepts along the way.
 
-## Setup
+## Overview
+The inspiration for this app came after conversations about how little financial education is taught to children in school. I was curious whether an idea like the classic “lemonade stand” could be brought to life through technology to make learning about money more fun, informative, and interactive.
 
-### What's included
+## Features
+- Guided store setup with choices managed through parent state
+- User limits such as a spending budget
+- POS-style component for adding/deleting items and processing sales
+- Sales saved to a database
 
-This repo includes:
+## Tech Stack
+- JavaScript / TypeScript
+- React
+- Node.js / Express
+- CSS
+- SQLite
 
-* a single, simple API endpoint (`/api/v1/fruits`)
-* a single React component (`<App />`)
-* basic routing setup (`routes.tsx`)
-* an example database module (`server/db/fruits.js`)
-* an API client module (`client/apis/fruits.js`)
-* configuration for Vitest and testing library
-* configuration for server-side debugging in VS Code
-* configuration for preprocessing Sass
+## What I Learned
+- Managing state through the setup process. Data is only saved to the database at the 'Create Store' stage. This gives users the option to change their mind throughout the process while avoiding unneccesary POST/DELETE requests to the database.
+- Styling within a set screen size (tablet, horizontal)
+- Creating functions with a specific user in mind. For example, setting prices using arrows in 50¢ increments simplifies the POS experience and makes it easier for kids aged 8–12 to understand.
 
-### Installation
+## Project Status
+Stable snapshot with planned improvements
 
-#### **From the Github UI**
+## Future Improvements
+- Replace placeholder images with real item images and design a custom avatar for Moe.
+- Add a 'close store' function followed by a summary page showing sales insights such as profit, best-sellers, and overall performance.
+- Introduce user accounts to allow multiple stores per user.
+- Improve UI, including button styling and visual feedback.
 
-See the instructions [here](https://docs.github.com/en/free-pro-team@latest/github/creating-cloning-and-archiving-repositories/creating-a-repository-from-a-template) to use Github's feature to create a new repo from a template.
-
+## Running the Project Locally
+```bash
+npm install
+npm run dev
 ```
-git clone [your-project-ssh-address]
-cd [your-project-name]
-npm install # to install dependencies
-npm run dev # to start the dev server
-```
-
-You can find the server running on [http://localhost:3000](http://localhost:3000) and the client running on [http://localhost:5173](http://localhost:5173).
-
----
-[Provide feedback on this repo](https://docs.google.com/forms/d/e/1FAIpQLSfw4FGdWkLwMLlUaNQ8FtP2CTJdGDUv6Xoxrh19zIrJSkvT4Q/viewform?usp=pp_url&entry.1958421517=boilerplate-fullstack)
